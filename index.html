@@ -303,6 +303,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
         <button id="impFetch" class="btn ghost" data-i="fetchBtn"></button>
         <div id="impPrev" class="prev card" style="display:none;margin-top:12px"></div>
         <button id="impGo" class="btn" style="display:none" data-i="importBtn"></button>
+        <button id="impInc" class="btn ghost" style="display:none" data-i="impIncBtn"></button>
       </div>
 
       <div id="demoBox">
@@ -339,7 +340,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.6.0';
+const VERSION = '2.6.1';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock'};
@@ -390,6 +391,7 @@ const L = {
     demo:'Mode demo', demoDesc:'Tampilkan data contoh tanpa Firebase. Cocok untuk melihat tampilan.', demoOn:'Aktifkan mode demo', demoOff:'Matikan mode demo',
     history:'Riwayat versi', version:'Versi',
     goldOther:'Lainnya (isi sendiri)', buyGoldName:'Nama emas (kalau Lainnya, misalnya Galeri24, Perhiasan)', buyGoldPrice:'Harga sekarang per gram (opsional, kalau Lainnya)', buyNoGoldName:'Isi nama emasnya.', otherHint:'Emas selain Antam, UBS, dan Dinar dihitung dari berat dikali harga per gram di atas, tanpa potongan pajak. Kalau harga belum diisi, nilainya sementara sama dengan modal beli.',
+    impIncBtn:'Tambah pemasukan saja (tidak menimpa data lain)', impIncDone:'{n} pemasukan ditambahkan.', impIncNone:'Tidak ada pemasukan yang bisa ditambahkan.', pIncTab:'Tab pemasukan terbaca: {n}', pSheets:'Tab yang ada di Sheet: {n}',
     pwChange:'Ganti kata sandi', pwTitle:'Ganti kata sandi', pwCur:'Kata sandi sekarang', pwNew:'Kata sandi baru (minimal 6 karakter)', pwNew2:'Ulangi kata sandi baru', pwShort:'Kata sandi baru minimal 6 karakter.', pwMismatch:'Kata sandi baru dan ulangannya tidak sama.', pwSame:'Kata sandi baru harus berbeda dari yang sekarang.', pwWrong:'Kata sandi sekarang salah.', pwMany:'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.', pwDone:'Kata sandi diganti.', pwDemo:'Mode demo: kata sandi tidak diubah.',
     forgot:'Lupa kata sandi?', forgotNeed:'Isi email dulu, lalu ketuk Lupa kata sandi.', forgotSent:'Tautan untuk mengatur ulang kata sandi sudah dikirim ke email itu. Cek juga folder spam.', forgotFail:'Gagal mengirim. Periksa email dan coba lagi.',
     reportTitle:'Laporan', reportDesc:'Buat laporan keuangan yang rapi untuk dicetak atau disimpan sebagai PDF. Tahun mengikuti pilihan tahun di Beranda.', reportPeriod:'Periode', reportTxs:'Daftar transaksi', reportTxYes:'Sertakan semua transaksi', reportTxNo:'Ringkasan saja',
@@ -416,7 +418,8 @@ const L = {
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.6.0: ganti kata sandi di Pengaturan dan tautan Lupa kata sandi di halaman login.',
+    hist:['2.6.1: tombol Tambah pemasukan saja pada impor Sheet, dan pratinjau menampilkan tab pemasukan yang terbaca.',
+          '2.6.0: ganti kata sandi di Pengaturan dan tautan Lupa kata sandi di halaman login.',
           '2.5.0: laporan keuangan yang bisa dicetak atau disimpan sebagai PDF (ringkasan, kategori, rekening, aset, transaksi).',
           '2.4.0: emas di luar Antam, UBS, dan Dinar (nama dan harga per gram diisi sendiri, misalnya Galeri24 atau perhiasan).',
           '2.3.0: menu beli emas (Antam, UBS, Dinar), beli SBN, dan tambah reksadana; saldo rekening yang dipilih ikut berkurang; riwayat pembelian.',
@@ -456,6 +459,7 @@ const L = {
     demo:'Demo mode', demoDesc:'Show sample data without Firebase. Handy for previewing the app.', demoOn:'Turn on demo mode', demoOff:'Turn off demo mode',
     history:'Version history', version:'Version',
     goldOther:'Other (enter yourself)', buyGoldName:'Gold name (if Other, e.g. Galeri24, Jewelry)', buyGoldPrice:'Current price per gram (optional, if Other)', buyNoGoldName:'Enter the gold name.', otherHint:'Gold other than Antam, UBS and Dinar is valued as weight times the price per gram above, with no tax deduction. If no price is entered, its value temporarily equals the purchase cost.',
+    impIncBtn:'Add income only (does not overwrite other data)', impIncDone:'{n} income rows added.', impIncNone:'No income rows to add.', pIncTab:'Income tab read: {n}', pSheets:'Tabs in the Sheet: {n}',
     pwChange:'Change password', pwTitle:'Change password', pwCur:'Current password', pwNew:'New password (at least 6 characters)', pwNew2:'Repeat new password', pwShort:'The new password needs at least 6 characters.', pwMismatch:'The new password and its repeat do not match.', pwSame:'The new password must differ from the current one.', pwWrong:'The current password is wrong.', pwMany:'Too many attempts. Wait a few minutes and try again.', pwDone:'Password changed.', pwDemo:'Demo mode: the password was not changed.',
     forgot:'Forgot password?', forgotNeed:'Enter your email first, then tap Forgot password.', forgotSent:'A link to reset your password was sent to that email. Check spam too.', forgotFail:'Could not send. Check the email and try again.',
     reportTitle:'Report', reportDesc:'Create a tidy financial report to print or save as PDF. The year follows the year selected on Home.', reportPeriod:'Period', reportTxs:'Transaction list', reportTxYes:'Include all transactions', reportTxNo:'Summary only',
@@ -482,7 +486,8 @@ const L = {
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.6.0: change password in Settings and a Forgot password link on the login page.',
+    hist:['2.6.1: Add income only button on the Sheet import, and the preview shows which income tab was read.',
+          '2.6.0: change password in Settings and a Forgot password link on the login page.',
           '2.5.0: printable financial report you can save as PDF (summary, categories, accounts, assets, transactions).',
           '2.4.0: gold outside Antam, UBS and Dinar (name and price per gram entered yourself, e.g. Galeri24 or jewelry).',
           '2.3.0: buy gold (Antam, UBS, Dinar), buy SBN and add mutual funds; the chosen account balance goes down; purchase history.',
@@ -593,6 +598,7 @@ const Demo = {
   async saveInv(inv){ this.d.inv = inv; this._pushMeta(); },
   async sell(inv, bank, amt){ this.d.inv = inv; this._bal([[bank, amt]]); this._pushMeta(); },
   async importAll(p, prog){ prog(p.txs.length, p.txs.length); },
+  async importTx(list, prog){ prog(list.length, list.length); },
   async signIn(){ startApp(this.user); show('home'); }, signOut(){ showAuth('login'); },
   async changePassword(){ return true; }, async sendReset(){ return true; }
 };
@@ -664,6 +670,14 @@ const Fb = {
     b.set(doc(this.db, 'meta', 'invest'), inv);
     this._bal(b, [[bank, amt]]);
     return b.commit();
+  },
+  async importTx(list, prog){
+    const {writeBatch, doc} = this.m;
+    for (let i = 0; i < list.length; i += 400) {
+      const b = writeBatch(this.db);
+      list.slice(i, i + 400).forEach(x => { const {id, ...rest} = x; b.set(doc(this.db, 'tx', id), rest); });
+      await b.commit(); prog(Math.min(i + 400, list.length), list.length);
+    }
   },
   async importAll(p, prog){
     const {writeBatch, doc} = this.m;
@@ -1298,7 +1312,7 @@ function buildImport(d){
     rd:((ds.reksadana || {}).rows || []).map(r => ({produk:r.produk, bank:r.bank, nilai:r.nilai, hasil:r.hasil})),
     sales:[], cagr:{overall:(ds.cagr || {}).overall || 0, gold:(ds.cagr || {}).gold || 0, rd:(ds.cagr || {}).reksadana || 0}
   };
-  return {txs, cfg, bal, inv, e, i, ds};
+  return {txs, cfg, bal, inv, e, i, ds, meta:{incomeSheet:d.incomeSheet || '', sheets:d.sheets || []}};
 }
 function previewHtml(p){
   const ds = p.ds, y = (ds.period || {}).year || nowD.getFullYear();
@@ -1310,6 +1324,7 @@ function previewHtml(p){
   const cols = c => c ? Object.values(c).filter(v => v >= 0).length + '/5' : '0/5';
   return `<div><b>${esc(t('pExp'))}:</b> ${p.e.txs.length} (${rp(sum(p.e.txs, x => x.amt))})</div>
     <div><b>${esc(t('pInc'))}:</b> ${p.i.txs.length} (${rp(sum(p.i.txs, x => x.amt))})${p.i.cols ? '' : ', ' + esc(t('pNoIncome'))}</div>
+    <div>${esc(p.meta.incomeSheet ? t('pIncTab', {n:p.meta.incomeSheet}) : (p.meta.sheets.length ? t('pSheets', {n:p.meta.sheets.join(', ')}) : ''))}</div>
     <div><b>${esc(t('pSkip'))}:</b> ${p.e.skipped + p.i.skipped}, <b>${esc(t('pCols'))}:</b> ${cols(p.e.cols)} / ${cols(p.i.cols)}</div>
     <div><b>${esc(t('pBal'))}:</b> ${rp(cash)}</div>
     <div>${esc(t('pYearCheck', {y, s:rp(k.pengeluaranSetahun || 0) + ' (' + esc(t('outLbl')) + ')', a:rp(calcExp)}))}</div>
@@ -1328,10 +1343,23 @@ $('#impFetch').addEventListener('click', async () => {
     const d = await (await fetch(u.toString())).json();
     if (!d.ok) throw new Error(d.error || 'error');
     importPayload = buildImport(d); importArmed = false;
-    $('#impPrev').innerHTML = previewHtml(importPayload); $('#impPrev').style.display = 'block'; $('#impGo').style.display = 'block';
+    $('#impPrev').innerHTML = previewHtml(importPayload); $('#impPrev').style.display = 'block'; $('#impGo').style.display = 'block'; $('#impInc').style.display = importPayload.i.txs.length ? 'block' : 'none';
     msg.textContent = '';
   } catch (e) { msg.className = 'err'; msg.textContent = t('importFail', {e:e.message}); }
   $('#impFetch').disabled = false;
+});
+$('#impInc').addEventListener('click', async () => {
+  if (!importPayload) return;
+  const msg = $('#impMsg'), list = importPayload.i.txs;
+  if (!list.length) { msg.className = 'err'; msg.textContent = t('impIncNone'); return; }
+  $('#impInc').disabled = true; msg.className = 'sub';
+  try {
+    await store.importTx(list, (n, tt) => { msg.textContent = t('importing', {n, t:tt}); });
+    const cats = [...new Set((S.cfg.incCats || []).concat(list.map(x => x.cat)))], banks = [...new Set((S.cfg.banks || []).concat(list.map(x => x.bank)))];
+    await store.saveCfg({incCats:cats, banks});
+    msg.className = 'ok'; msg.textContent = t('impIncDone', {n:list.length}); $('#impInc').style.display = 'none';
+  } catch (e) { msg.className = 'err'; msg.textContent = t('importFail', {e:e.message}); }
+  $('#impInc').disabled = false;
 });
 $('#impGo').addEventListener('click', async () => {
   if (!importPayload) return;
