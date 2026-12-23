@@ -341,7 +341,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.7.0';
+const VERSION = '2.7.1';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock'};
@@ -379,8 +379,9 @@ const L = {
     count:'{n} transaksi', more:'Tampilkan lagi', emptyTx:'Tidak ada transaksi untuk filter ini.', byWho:'oleh {n}',
     editTitle:'Ubah transaksi', delete:'Hapus', confirmDel:'Yakin hapus? Ketuk lagi', cancel:'Batal', updated:'Diperbarui', deleted:'Dihapus',
     goldTitle:'Emas', goldPrices:'Harga emas per gram', saveGold:'Simpan harga', goldSaved:'Harga emas disimpan', lots:'Rincian pembelian',
+    goldTax:'Pajak emas Antam, UBS, dan Dinar dihitung sekali di total: dikurangi 1,5% lalu Rp10.000, sama seperti di Sheet. Nilai per lot di bawah sudah dibagi sesuai porsinya.',
     cost:'Modal beli', nowVal:'Nilai sekarang (setelah pajak, perkiraan)', gain:'Kenaikan', sbnTitle:'Surat berharga negara (SBN)', rdTitle:'Reksadana',
-    sbnRow:'Beli {d}, jatuh tempo {t}, kupon {k}', rdRow:'{b}, hasil {h}', editRd:'Ubah reksadana', value:'Nilai', returns:'Hasil pengelolaan', product:'Produk', tapEdit:'Ketuk untuk mengubah nilai.',
+    sbnRow:'Beli {d}, jatuh tempo {t}, kupon {k}', rdRow:'{b}, modal {m}, hasil {h}', rdPrinc:'Nilai investasi (modal)', editRd:'Ubah reksadana', value:'Nilai', returns:'Hasil pengelolaan', product:'Produk', tapEdit:'Ketuk untuk mengubah nilai.',
     account:'Akun', signOut:'Keluar', appearance:'Tampilan', language:'Bahasa', theme:'Tema', themeAuto:'Otomatis', themeLight:'Terang', themeDark:'Gelap',
     dataTitle:'Data', budgetBtn:'Atur anggaran bulanan', budgetTitle:'Anggaran bulanan', budgetSaved:'Anggaran disimpan',
     importTitle:'Impor dari Google Sheet', importDesc:'Satu kali saja, untuk memindahkan data lama. Memakai skrip Apps Script yang sudah terpasang (versi 1.2.0).',
@@ -407,7 +408,7 @@ const L = {
     buyRdPick:'Produk reksadana', buyRdNew:'+ Produk baru', buyRdName:'Nama produk baru (kalau produk baru)',
     buyBad:'Isi berat atau jumlah dengan angka lebih dari 0.', buyNoTotal:'Isi total harga beli.', buyNoSeri:'Isi seri SBN.', buyNoTempo:'Isi tanggal jatuh tempo.', buyNoName:'Isi nama produk baru.', buyNoBank:'Belum ada rekening. Tambahkan lewat impor atau catat transaksi dulu.',
     bought:'Pembelian dicatat: {a}', buysTitle:'Riwayat pembelian', noBuys:'Belum ada pembelian.', boughtOf:'beli {q}, dari {b}',
-    dinarPrice:'Dinar (per koin)', dinarHint:'Dinar dihitung per koin (1 Dinar = 4,25 gram) tanpa potongan pajak. Isi harga per koin, sebaiknya harga buyback.',
+    dinarPrice:'Dinar (per koin)', dinarHint:'Dinar dihitung per koin (1 Dinar = 4,25 gram) dan ikut dalam potongan pajak total. Isi harga per koin, sebaiknya harga buyback.',
     sellGold:'Jual emas', sellSbn:'Jual SBN', sellRd:'Cairkan reksadana', sellTitleGold:'Jual emas', sellTitleSbn:'Jual SBN', sellTitleRd:'Cairkan reksadana',
     sellItem:'Pilih yang dijual', sellQtyGold:'Jumlah dijual (berat)', sellQtyNom:'Nominal dijual', sellProceeds:'Uang yang diterima', sellBank:'Masuk ke rekening',
     sellBad:'Jumlah harus lebih dari 0 dan tidak melebihi yang dimiliki.', sellNoProceeds:'Isi uang yang diterima.', sellNone:'Belum ada yang bisa dijual.', sold:'Penjualan dicatat: {a}',
@@ -420,7 +421,8 @@ const L = {
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.7.0: pemeriksaan versi baru otomatis. Kalau ada versi baru di GitHub, muncul tulisan Perbarui sekarang di atas layar.',
+    hist:['2.7.1: pajak emas dihitung sekali di total seperti di Sheet, dan nilai reksadana kini ditambah hasil pengelolaan.',
+          '2.7.0: pemeriksaan versi baru otomatis. Kalau ada versi baru di GitHub, muncul tulisan Perbarui sekarang di atas layar.',
           '2.6.2: perbaikan Beranda yang kosong saat aplikasi baru dibuka atau setelah login.',
           '2.6.1: tombol Tambah pemasukan saja pada impor Sheet, dan pratinjau menampilkan tab pemasukan yang terbaca.',
           '2.6.0: ganti kata sandi di Pengaturan dan tautan Lupa kata sandi di halaman login.',
@@ -450,8 +452,9 @@ const L = {
     count:'{n} transactions', more:'Show more', emptyTx:'No transactions match these filters.', byWho:'by {n}',
     editTitle:'Edit transaction', delete:'Delete', confirmDel:'Sure? Tap again to delete', cancel:'Cancel', updated:'Updated', deleted:'Deleted',
     goldTitle:'Gold', goldPrices:'Gold price per gram', saveGold:'Save prices', goldSaved:'Gold prices saved', lots:'Purchase details',
+    goldTax:'Tax on Antam, UBS and Dinar gold is taken once on the total: minus 1.5% then Rp10,000, same as the Sheet. Lot values below are shared out proportionally.',
     cost:'Cost basis', nowVal:'Current value (after tax, estimate)', gain:'Gain', sbnTitle:'Government bonds (SBN)', rdTitle:'Mutual funds',
-    sbnRow:'Bought {d}, matures {t}, coupon {k}', rdRow:'{b}, returns {h}', editRd:'Edit mutual fund', value:'Value', returns:'Returns', product:'Product', tapEdit:'Tap to edit the value.',
+    sbnRow:'Bought {d}, matures {t}, coupon {k}', rdRow:'{b}, invested {m}, returns {h}', rdPrinc:'Amount invested', editRd:'Edit mutual fund', value:'Value', returns:'Returns', product:'Product', tapEdit:'Tap to edit the value.',
     account:'Account', signOut:'Sign out', appearance:'Appearance', language:'Language', theme:'Theme', themeAuto:'Automatic', themeLight:'Light', themeDark:'Dark',
     dataTitle:'Data', budgetBtn:'Set monthly budgets', budgetTitle:'Monthly budgets', budgetSaved:'Budgets saved',
     importTitle:'Import from Google Sheet', importDesc:'One time only, to move your old data. Uses the Apps Script you already installed (version 1.2.0).',
@@ -478,7 +481,7 @@ const L = {
     buyRdPick:'Mutual fund product', buyRdNew:'+ New product', buyRdName:'New product name (if new)',
     buyBad:'Enter a weight or quantity greater than 0.', buyNoTotal:'Enter the total purchase price.', buyNoSeri:'Enter the SBN series.', buyNoTempo:'Enter the maturity date.', buyNoName:'Enter the new product name.', buyNoBank:'No accounts yet. Import data or record a transaction first.',
     bought:'Purchase recorded: {a}', buysTitle:'Purchase history', noBuys:'No purchases yet.', boughtOf:'bought {q}, from {b}',
-    dinarPrice:'Dinar (per coin)', dinarHint:'Dinar is valued per coin (1 Dinar = 4.25 grams) with no tax deduction. Enter the price per coin, ideally the buyback price.',
+    dinarPrice:'Dinar (per coin)', dinarHint:'Dinar is valued per coin (1 Dinar = 4.25 grams) and is part of the total tax deduction. Enter the price per coin, ideally the buyback price.',
     sellGold:'Sell gold', sellSbn:'Sell SBN', sellRd:'Redeem mutual fund', sellTitleGold:'Sell gold', sellTitleSbn:'Sell SBN', sellTitleRd:'Redeem mutual fund',
     sellItem:'Choose what to sell', sellQtyGold:'Amount sold (weight)', sellQtyNom:'Amount sold', sellProceeds:'Money received', sellBank:'Deposited to account',
     sellBad:'The amount must be above 0 and not more than you own.', sellNoProceeds:'Enter the money received.', sellNone:'Nothing to sell yet.', sold:'Sale recorded: {a}',
@@ -491,7 +494,8 @@ const L = {
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.7.0: automatic new-version check. When a newer version is on GitHub, an Update now bar appears at the top.',
+    hist:['2.7.1: gold tax is taken once on the total like the Sheet, and mutual fund value now includes the returns.',
+          '2.7.0: automatic new-version check. When a newer version is on GitHub, an Update now bar appears at the top.',
           '2.6.2: fix for the blank Home screen when the app opens or after sign-in.',
           '2.6.1: Add income only button on the Sheet import, and the preview shows which income tab was read.',
           '2.6.0: change password in Settings and a Forgot password link on the login page.',
@@ -791,11 +795,14 @@ function goldCalc(){
     const src = l.src || 'Antam', isD = src === 'Dinar', std = src === 'Antam' || src === 'UBS', gram = Number(l.berat) * (l.unit === 'Dinar' ? 4.25 : 1);
     let val = isD ? Math.round(Number(l.berat) * (gp.Dinar || 0)) : Math.round(gram * (gp[src] || 0));
     if (!isD && !std && !gp[src]) val = Number(l.beli) || 0;
-    const nt = std && val > 10000000 ? Math.round(val * 0.985 - 10000) : val;
-    beli += Number(l.beli) || 0; gross += val; net += nt;
-    return {...l, gram, val, net:nt};
+    const taxed = std || isD;
+    beli += Number(l.beli) || 0; gross += val;
+    return {...l, gram, val, taxed};
   });
-  return {lots, beli, gross, net};
+  const base = sum(lots.filter(l => l.taxed), l => l.val), other = sum(lots.filter(l => !l.taxed), l => l.val);
+  const baseNet = base > 0 ? Math.round(base - base * 0.015 - 10000) : 0, k = base > 0 ? baseNet / base : 1;
+  lots.forEach(l => { l.net = l.taxed ? Math.round(l.val * k) : l.val; });
+  return {lots, beli, gross, net:baseNet + other};
 }
 const MABR = {jan:0,feb:1,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,agu:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
 function parseLotDate(str){
@@ -813,9 +820,10 @@ function goldCagr(){
   for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (f(mid) > 0) hi = mid; else lo = mid; }
   return (lo + hi) / 2;
 }
+const rdVal = r => (Number(r.nilai) || 0) + (Number(r.hasil) || 0);
 function assets(){
   const cash = sum(Object.values(S.bal || {}));
-  const g = goldCalc(), sbn = sum(S.inv.sbn || [], x => x.nilai), rd = sum(S.inv.rd || [], x => x.nilai);
+  const g = goldCalc(), sbn = sum(S.inv.sbn || [], x => x.nilai), rd = sum(S.inv.rd || [], rdVal);
   return {cash, gold:g, sbn, rd, inv:g.net + sbn + rd, total:cash + g.net + sbn + rd};
 }
 function donutSvg(parts, total, size){
@@ -1035,7 +1043,7 @@ function renderAssets(){
       <div><small>${esc(t('nowVal'))}</small><b class="num">${rp(g.net)}</b></div>
       <div><small>${esc(t('gainAmt'))}</small><b class="num ${g.net - g.beli < 0 ? 'neg' : 'pos'}">${rpS(g.net - g.beli)}</b></div>
       <div><small>${esc(t('gain'))}</small><b class="num ${gain < 0 ? 'neg' : 'pos'}">${pct(gain)}</b></div></div>
-    <div class="hint">${esc(t('costHelp'))}</div>
+    <div class="hint">${esc(t('costHelp'))}</div><div class="hint">${esc(t('goldTax'))}</div>
     <label>${esc(t('goldPrices'))}</label>
     <div class="row2"><div><label style="margin:0 0 4px">Antam</label><input id="gpA" class="money num" inputmode="numeric" value="${gp.Antam ? Number(gp.Antam).toLocaleString(loc()) : ''}"></div>
     <div><label style="margin:0 0 4px">UBS</label><input id="gpU" class="money num" inputmode="numeric" value="${gp.UBS ? Number(gp.UBS).toLocaleString(loc()) : ''}"></div></div>
@@ -1052,7 +1060,7 @@ function renderAssets(){
     `<div class="row"><span>${esc(r.seri)}<span class="n">${esc(t('sbnRow', {d:r.tanggal, t:r.tempo, k:r.kupon}) + (r.bank ? ', ' + r.bank : ''))}</span></span><span class="num">${rp(r.nilai)}</span></div>`).join('') || `<div class="empty">${esc(t('noData'))}</div>`) + `<button class="btn" data-buy="sbn">${esc(t('buySbn'))}</button><button class="btn sell" data-sell="sbn">${esc(t('sellSbn'))}</button></div>`;
 
   h += `<div class="card"><h3><span>${esc(t('rdTitle'))}</span><b class="num">${rp(A.rd)}</b></h3>` + ((S.inv.rd || []).map((r, i) =>
-    `<div class="row tap" data-rd="${i}"><span>${esc(r.produk)}<span class="n">${esc(t('rdRow', {b:r.bank, h:rp(r.hasil)}))}</span></span><span class="num">${rp(r.nilai)}</span></div>`).join('') || `<div class="empty">${esc(t('noData'))}</div>`)
+    `<div class="row tap" data-rd="${i}"><span>${esc(r.produk)}<span class="n">${esc(t('rdRow', {b:r.bank, m:rp(r.nilai), h:rp(r.hasil)}))}</span></span><span class="num">${rp(rdVal(r))}</span></div>`).join('') || `<div class="empty">${esc(t('noData'))}</div>`)
     + `<div class="sub" style="margin-top:8px">${esc(t('tapEdit'))}</div><button class="btn" data-buy="rd">${esc(t('buyRd'))}</button><button class="btn sell" data-sell="rd">${esc(t('sellRd'))}</button></div>`;
 
   const buys = S.inv.buys || [];
@@ -1076,7 +1084,7 @@ $('#assetsBody').addEventListener('click', e => {
   const sb = e.target.closest('[data-sell]'); if (sb) { sellForm(sb.dataset.sell); return; }
   const r = e.target.closest('[data-rd]'); if (!r) return;
   const i = Number(r.dataset.rd), it = S.inv.rd[i];
-  openForm({title:t('editRd'), sub:it.produk, fields:[{k:'nilai', type:'money', label:t('value'), value:it.nilai}, {k:'hasil', type:'money', label:t('returns'), value:it.hasil}],
+  openForm({title:t('editRd'), sub:it.produk, fields:[{k:'nilai', type:'money', label:t('rdPrinc'), value:it.nilai}, {k:'hasil', type:'money', label:t('returns'), value:it.hasil}],
     onSave: v => { const inv = JSON.parse(JSON.stringify(S.inv)); inv.rd[i].nilai = v.nilai; inv.rd[i].hasil = v.hasil;
       Promise.resolve(store.saveInv(inv)).catch(er => toast(t('saveFail', {e:er.message}))); toast(t('updated')); }});
 });
@@ -1142,7 +1150,7 @@ function sellForm(kind){
   const inv = S.inv, list = inv[kind] || [];
   if (!list.length) { toast(t('sellNone')); return; }
   const lab = (x, i) => i + 1 + '. ' + (kind === 'gold' ? x.tgl + (x.tag ? ' (' + x.tag + ')' : '') + ', ' + (x.src === 'Dinar' ? x.berat + ' Dinar' : x.berat + ' ' + x.unit + ' ' + x.src)
-    : kind === 'sbn' ? x.seri + ', ' + rp(x.nilai) : x.produk + ', ' + rp(x.nilai));
+    : kind === 'sbn' ? x.seri + ', ' + rp(x.nilai) : x.produk + ', ' + rp(rdVal(x)));
   const opts = list.map(lab);
   openForm({
     title:t(kind === 'gold' ? 'sellTitleGold' : kind === 'sbn' ? 'sellTitleSbn' : 'sellTitleRd'),
@@ -1154,7 +1162,7 @@ function sellForm(kind){
     onSave: v => {
       const i = parseInt(v.item, 10) - 1, copy = JSON.parse(JSON.stringify(inv)), it = copy[kind][i];
       const qty = kind === 'gold' ? parseFloat(String(v.qty).replace(',', '.')) : v.qty;
-      const have = kind === 'gold' ? Number(it.berat) : Number(it.nilai);
+      const have = kind === 'gold' ? Number(it.berat) : kind === 'rd' ? rdVal(it) : Number(it.nilai);
       if (!it || !(qty > 0) || qty > have + 1e-9) return t('sellBad');
       if (!(v.proceeds > 0)) return t('sellNoProceeds');
       const ratio = Math.min(qty / have, 1);
@@ -1167,9 +1175,9 @@ function sellForm(kind){
         cost = Math.round(qty); label = 'SBN ' + it.seri; qtxt = rp(qty);
         it.nilai = have - qty; if (it.nilai <= 0) copy.sbn.splice(i, 1);
       } else {
-        const hasil = Number(it.hasil) || 0;
-        cost = Math.round(qty - hasil * ratio); label = t('rdTitle') + ' ' + it.produk; qtxt = rp(qty);
-        it.hasil = Math.round(hasil - hasil * ratio); it.nilai = have - qty; if (it.nilai <= 0) copy.rd.splice(i, 1);
+        const hasil = Number(it.hasil) || 0, pokok = Number(it.nilai) || 0;
+        cost = Math.round(pokok * ratio); label = t('rdTitle') + ' ' + it.produk; qtxt = rp(qty);
+        it.hasil = Math.round(hasil - hasil * ratio); it.nilai = Math.round(pokok - cost); if (have - qty <= 0.5) copy.rd.splice(i, 1);
       }
       copy.sales = [{kind, date:v.date, label, qty:qtxt, proceeds:v.proceeds, cost, bank:v.bank, by:S.user ? S.user.name : ''}].concat(copy.sales || []);
       Promise.resolve(store.sell(copy, v.bank, v.proceeds)).catch(er => toast(t('saveFail', {e:er.message})));
@@ -1231,7 +1239,7 @@ function buildReport(m, withTx){
   if ((S.inv.sbn || []).length) h += `<h2>${esc(t('repSbnDetail'))}</h2><table><thead>${th('SBN', t('repCoupon'), t('repMaturity'), t('repValCol'))}</thead><tbody>`
     + S.inv.sbn.map(r => td(esc(r.seri + (r.bank ? ' (' + r.bank + ')' : '')), esc(r.kupon), esc(r.tempo), rp(r.nilai))).join('') + '</tbody></table>';
   if ((S.inv.rd || []).length) h += `<h2>${esc(t('repRdDetail'))}</h2><table><thead>${th(t('repProduct'), t('bank'), t('returns'), t('repValCol'))}</thead><tbody>`
-    + S.inv.rd.map(r => td(esc(r.produk), esc(r.bank), rp(r.hasil), rp(r.nilai))).join('') + '</tbody></table>';
+    + S.inv.rd.map(r => td(esc(r.produk), esc(r.bank), rp(r.hasil), rp(rdVal(r)))).join('') + '</tbody></table>';
 
   const moves = (S.inv.buys || []).filter(x => inP(x.date)).map(x => ({d:x.date, k:t('repKindBuy'), l:x.label, q:x.qty, a:-x.cost, b:x.bank}))
     .concat((S.inv.sales || []).filter(x => inP(x.date)).map(x => ({d:x.date, k:t('repKindSell'), l:x.label, q:x.qty, a:x.proceeds, b:x.bank}))).sort((a, b) => a.d < b.d ? -1 : 1);
