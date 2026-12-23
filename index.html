@@ -373,7 +373,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.8.0';
+const VERSION = '2.8.1';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock', mail:'uk_email', rem:'uk_remember', pinfail:'uk_pinfail'};
@@ -468,7 +468,8 @@ const L = {
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockFailPin:'Face ID gagal atau dibatalkan. Masukkan PIN di bawah.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.8.0: impor e-statement PDF (Mandiri, BNI, BRI, BSI, termasuk yang berkata sandi) dengan daftar yang bisa dipilih masukkan atau hapus, pengeluaran atau pemasukan, dan kategori. Kunci PIN 6 angka sebagai cadangan Face ID. Pilihan Ingat email saya di halaman masuk.',
+    hist:['2.8.1: perbaikan pembaca e-statement PDF di Safari iPhone (error undefined is not a function).',
+          '2.8.0: impor e-statement PDF (Mandiri, BNI, BRI, BSI, termasuk yang berkata sandi) dengan daftar yang bisa dipilih masukkan atau hapus, pengeluaran atau pemasukan, dan kategori. Kunci PIN 6 angka sebagai cadangan Face ID. Pilihan Ingat email saya di halaman masuk.',
           '2.7.2: nilai lot Antam, UBS, dan Dinar dibulatkan ke bawah ke ribuan, sama seperti Sheet.',
           '2.7.1: pajak emas dihitung sekali di total seperti di Sheet, dan nilai reksadana kini ditambah hasil pengelolaan.',
           '2.7.0: pemeriksaan versi baru otomatis. Kalau ada versi baru di GitHub, muncul tulisan Perbarui sekarang di atas layar.',
@@ -558,7 +559,8 @@ const L = {
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockFailPin:'Face ID failed or was cancelled. Enter your PIN below.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.8.0: e-statement PDF import (Mandiri, BNI, BRI, BSI, including password-protected files) with a list to keep or delete, set expense or income, and pick the category. A 6-digit PIN lock as a Face ID backup. A Remember my email option on the sign-in page.',
+    hist:['2.8.1: fix for the e-statement PDF reader on iPhone Safari (undefined is not a function error).',
+          '2.8.0: e-statement PDF import (Mandiri, BNI, BRI, BSI, including password-protected files) with a list to keep or delete, set expense or income, and pick the category. A 6-digit PIN lock as a Face ID backup. A Remember my email option on the sign-in page.',
           '2.7.2: Antam, UBS and Dinar lot values are rounded down to the thousand, same as the Sheet.',
           '2.7.1: gold tax is taken once on the total like the Sheet, and mutual fund value now includes the returns.',
           '2.7.0: automatic new-version check. When a newer version is on GitHub, an Update now bar appears at the top.',
@@ -1665,6 +1667,13 @@ const PDF_CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/';
 let pdfLib = null;
 async function loadPdfLib(){
   if (pdfLib) return pdfLib;
+  /* Safari belum mendukung "for await" pada ReadableStream, padahal pdf.js memakainya. Tambal dulu. */
+  if (typeof ReadableStream !== 'undefined' && !ReadableStream.prototype[Symbol.asyncIterator]) {
+    ReadableStream.prototype[Symbol.asyncIterator] = async function* (){
+      const rd = this.getReader();
+      try { for (;;) { const r = await rd.read(); if (r.done) return; yield r.value; } } finally { rd.releaseLock(); }
+    };
+  }
   const base = new URL('.', document.baseURI).href;
   try {
     const m = await import(base + 'pdf.min.mjs'); m.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs'; pdfLib = m;
@@ -1836,7 +1845,8 @@ async function stReadPdf(file, askPw){
   let doc; try { doc = await task.promise; } catch (e) { if (cancelled) return null; throw e; }
   const pages = [];
   for (let n = 1; n <= doc.numPages; n++) {
-    const pg = await doc.getPage(n), vp = pg.getViewport({scale:1}), tc = await pg.getTextContent();
+    const pg = await doc.getPage(n), vp = pg.getViewport({scale:1}), tc = {items:[]}, rd = pg.streamTextContent().getReader();
+    for (;;) { const r = await rd.read(); if (r.done) break; tc.items.push(...r.value.items); }
     pages.push(tc.items.filter(i => typeof i.str === 'string' && i.str.trim() !== '').map(i => ({s:i.str, x:i.transform[4], y:vp.height - i.transform[5], w:i.width, h:i.height || Math.abs(i.transform[3]) || 8})));
   }
   try { doc.destroy(); } catch (e) { /* abaikan */ }
