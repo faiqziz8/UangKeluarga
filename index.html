@@ -326,6 +326,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
   </div></nav>
 </div>
 
+<div id="updBar" class="banner" style="position:fixed;top:0;left:0;right:0;z-index:70;margin:0;border-radius:0;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:var(--green);color:var(--green-ink)"><span id="updTxt"></span> <b id="updGo" style="cursor:pointer;text-decoration:underline;margin-left:6px"></b></div>
 <div id="lock" class="overlay"></div>
 <div id="auth" class="overlay"><div class="box" id="authBox"></div></div>
 <div id="sheet" class="overlay"><div class="box" id="sheetBody"></div></div>
@@ -334,13 +335,13 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
 
 <script>
 /* =====================================================================
-   Uang Keluarga 2.5.0
+   Uang Keluarga 2.7.0
    Tempel konfigurasi Firebase di bawah ini, atau biarkan null dan tempel
    lewat layar pengaturan awal di aplikasi (disimpan di HP).
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.6.2';
+const VERSION = '2.7.0';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock'};
@@ -392,6 +393,7 @@ const L = {
     history:'Riwayat versi', version:'Versi',
     goldOther:'Lainnya (isi sendiri)', buyGoldName:'Nama emas (kalau Lainnya, misalnya Galeri24, Perhiasan)', buyGoldPrice:'Harga sekarang per gram (opsional, kalau Lainnya)', buyNoGoldName:'Isi nama emasnya.', otherHint:'Emas selain Antam, UBS, dan Dinar dihitung dari berat dikali harga per gram di atas, tanpa potongan pajak. Kalau harga belum diisi, nilainya sementara sama dengan modal beli.',
     impIncBtn:'Tambah pemasukan saja (tidak menimpa data lain)', impIncDone:'{n} pemasukan ditambahkan.', impIncNone:'Tidak ada pemasukan yang bisa ditambahkan.', pIncTab:'Tab pemasukan terbaca: {n}', pSheets:'Tab yang ada di Sheet: {n}',
+    updAvail:'Versi baru {v} tersedia.', updBtn:'Perbarui sekarang',
     pwChange:'Ganti kata sandi', pwTitle:'Ganti kata sandi', pwCur:'Kata sandi sekarang', pwNew:'Kata sandi baru (minimal 6 karakter)', pwNew2:'Ulangi kata sandi baru', pwShort:'Kata sandi baru minimal 6 karakter.', pwMismatch:'Kata sandi baru dan ulangannya tidak sama.', pwSame:'Kata sandi baru harus berbeda dari yang sekarang.', pwWrong:'Kata sandi sekarang salah.', pwMany:'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.', pwDone:'Kata sandi diganti.', pwDemo:'Mode demo: kata sandi tidak diubah.',
     forgot:'Lupa kata sandi?', forgotNeed:'Isi email dulu, lalu ketuk Lupa kata sandi.', forgotSent:'Tautan untuk mengatur ulang kata sandi sudah dikirim ke email itu. Cek juga folder spam.', forgotFail:'Gagal mengirim. Periksa email dan coba lagi.',
     reportTitle:'Laporan', reportDesc:'Buat laporan keuangan yang rapi untuk dicetak atau disimpan sebagai PDF. Tahun mengikuti pilihan tahun di Beranda.', reportPeriod:'Periode', reportTxs:'Daftar transaksi', reportTxYes:'Sertakan semua transaksi', reportTxNo:'Ringkasan saja',
@@ -418,7 +420,8 @@ const L = {
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.6.2: perbaikan Beranda yang kosong saat aplikasi baru dibuka atau setelah login.',
+    hist:['2.7.0: pemeriksaan versi baru otomatis. Kalau ada versi baru di GitHub, muncul tulisan Perbarui sekarang di atas layar.',
+          '2.6.2: perbaikan Beranda yang kosong saat aplikasi baru dibuka atau setelah login.',
           '2.6.1: tombol Tambah pemasukan saja pada impor Sheet, dan pratinjau menampilkan tab pemasukan yang terbaca.',
           '2.6.0: ganti kata sandi di Pengaturan dan tautan Lupa kata sandi di halaman login.',
           '2.5.0: laporan keuangan yang bisa dicetak atau disimpan sebagai PDF (ringkasan, kategori, rekening, aset, transaksi).',
@@ -461,6 +464,7 @@ const L = {
     history:'Version history', version:'Version',
     goldOther:'Other (enter yourself)', buyGoldName:'Gold name (if Other, e.g. Galeri24, Jewelry)', buyGoldPrice:'Current price per gram (optional, if Other)', buyNoGoldName:'Enter the gold name.', otherHint:'Gold other than Antam, UBS and Dinar is valued as weight times the price per gram above, with no tax deduction. If no price is entered, its value temporarily equals the purchase cost.',
     impIncBtn:'Add income only (does not overwrite other data)', impIncDone:'{n} income rows added.', impIncNone:'No income rows to add.', pIncTab:'Income tab read: {n}', pSheets:'Tabs in the Sheet: {n}',
+    updAvail:'New version {v} is available.', updBtn:'Update now',
     pwChange:'Change password', pwTitle:'Change password', pwCur:'Current password', pwNew:'New password (at least 6 characters)', pwNew2:'Repeat new password', pwShort:'The new password needs at least 6 characters.', pwMismatch:'The new password and its repeat do not match.', pwSame:'The new password must differ from the current one.', pwWrong:'The current password is wrong.', pwMany:'Too many attempts. Wait a few minutes and try again.', pwDone:'Password changed.', pwDemo:'Demo mode: the password was not changed.',
     forgot:'Forgot password?', forgotNeed:'Enter your email first, then tap Forgot password.', forgotSent:'A link to reset your password was sent to that email. Check spam too.', forgotFail:'Could not send. Check the email and try again.',
     reportTitle:'Report', reportDesc:'Create a tidy financial report to print or save as PDF. The year follows the year selected on Home.', reportPeriod:'Period', reportTxs:'Transaction list', reportTxYes:'Include all transactions', reportTxNo:'Summary only',
@@ -487,7 +491,8 @@ const L = {
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.6.2: fix for the blank Home screen when the app opens or after sign-in.',
+    hist:['2.7.0: automatic new-version check. When a newer version is on GitHub, an Update now bar appears at the top.',
+          '2.6.2: fix for the blank Home screen when the app opens or after sign-in.',
           '2.6.1: Add income only button on the Sheet import, and the preview shows which income tab was read.',
           '2.6.0: change password in Settings and a Forgot password link on the login page.',
           '2.5.0: printable financial report you can save as PDF (summary, categories, accounts, assets, transactions).',
@@ -1509,6 +1514,26 @@ async function boot(){
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#date').value) $('#date').value = today(); });
 boot();
+
+/* ---------- pemeriksaan versi baru (aplikasi Home Screen di iPhone menyimpan versi lama) ---------- */
+const verParts = v => String(v).split('.').map(Number);
+const verGt = (a, b) => { const x = verParts(a), y = verParts(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+let lastUpdChk = 0;
+async function checkUpdate(){
+  if (FORCE_DEMO || location.protocol === 'file:' || Date.now() - lastUpdChk < 60000) return;
+  lastUpdChk = Date.now();
+  try {
+    const r = await fetch(location.pathname + '?t=' + Date.now(), {cache:'no-store'});
+    const m = (await r.text()).match(/const VERSION = '(\d+\.\d+\.\d+)'/);
+    if (m && verGt(m[1], VERSION)) {
+      $('#updTxt').textContent = t('updAvail', {v:m[1]}); $('#updGo').textContent = t('updBtn');
+      $('#updGo').onclick = () => { location.replace(location.pathname + '?v=' + m[1] + '&t=' + Date.now()); };
+      $('#updBar').classList.add('on');
+    }
+  } catch (e) { /* offline: abaikan */ }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+checkUpdate();
 </script>
 </body>
 </html>
