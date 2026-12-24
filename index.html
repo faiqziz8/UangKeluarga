@@ -232,6 +232,9 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
 .cm-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 4px;max-height:42vh;overflow-y:auto}
 .cm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left}.cm-row:last-child{border-bottom:0}.cm-row small{color:var(--muted);font-size:12px}
 .cm-dup{background:rgba(200,140,20,.12);border:1px solid rgba(200,140,20,.5);border-radius:12px;padding:10px;margin:8px 0;font-size:13px}.cm-dup button{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:600}
+.lot-row{display:flex;gap:6px;margin-top:6px}.lot-row .ld{flex:1.2;min-width:0}.lot-row .lv{flex:1;min-width:0}.lot-row .lx{flex:none;width:42px;border:1px solid var(--line);background:var(--card);color:var(--bad);border-radius:10px;font-size:20px}
+#report .doc .warn{color:#a35f00} #report .doc .rchart{margin:10px 0;border:1px solid #cfd8d1;border-radius:8px;padding:8px 10px} #report .doc .ct{font-weight:700;font-size:13px;margin-bottom:4px}
+#report .doc .rverdict{border:1px solid #cfd8d1;border-radius:8px;padding:10px 12px;margin:8px 0} #report .doc .rverdict b{display:block;font-size:17px} #report .doc .rverdict span{font-size:12px;color:#555} #report .doc .rverdict.pos b{color:#1f6b3a} #report .doc .rverdict.warn b{color:#a35f00} #report .doc .rverdict.neg b{color:#b3261e}
 </style>
 </head>
 <body>
@@ -325,7 +328,9 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
         <button id="repBtn" class="btn" style="margin-top:12px" data-i="reportBtn"></button></div>
 
       <h2 data-i="dataTitle"></h2>
-      <button id="catBtn" class="btn ghost" style="margin-top:0" data-i="catBtn"></button>
+      <button id="lhBtn" class="btn" style="margin-top:0" data-i="lhBtn"></button>
+      <button id="lhMapBtn" class="btn ghost" data-i="lhMapBtn"></button>
+      <button id="catBtn" class="btn ghost" data-i="catBtn"></button>
       <button id="budgetBtn" class="btn ghost" data-i="budgetBtn"></button>
 
       <div id="importBox">
@@ -378,7 +383,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.9.0';
+const VERSION = '2.10.0';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock', mail:'uk_email', rem:'uk_remember', pinfail:'uk_pinfail'};
@@ -433,6 +438,11 @@ const L = {
     pinWrong:'PIN salah.', pinBad:'PIN harus 6 angka.', pinMismatch:'Kedua PIN tidak sama.', pinSaved:'PIN disimpan', pinOffDone:'PIN dimatikan', pinFail:'PIN tidak bisa disimpan di browser ini.',
     pinWait:'Terlalu banyak salah. Coba lagi dalam {s} detik.', lockDescPin:'Masukkan PIN untuk melihat data keuangan.', lockDescBoth:'Buka dengan Face ID, atau masukkan PIN kalau Face ID tidak bisa.', rememberMe:'Ingat email saya',
     catBtn:'Kelola kategori', catTitle:'Kelola kategori', catAdd:'+ Tambah kategori', catNewTitle:'Kategori baru', catEditTitle:'Ubah kategori', catName:'Nama kategori', catKw:'Kata kunci (pisahkan dengan koma)', catKwHint:'Semua transaksi yang keterangannya mengandung kata kunci akan langsung pindah ke kategori ini. Transaksi berikutnya juga otomatis disarankan ke sini.', catMerge:'Gabungkan ke kategori lain', catKwCount:'{n} kata kunci', catDupTitle:'Kategori kembar: {list}', catDupBtn:'Gabungkan jadi 1 ({to})', catDupSure:'Ketuk sekali lagi untuk menggabungkan', catConfirm:'{n} transaksi akan dipindah ke "{c}". Ketuk Simpan lagi untuk melanjutkan.', catConfirmMerge:'{n} transaksi dari "{a}" akan dipindah ke "{c}", lalu "{a}" dihapus. Ketuk Simpan lagi untuk melanjutkan.', catExists:'Nama kategori sudah ada', catNoName:'Isi nama kategori', catDone:'Kategori disimpan, {n} transaksi dipindah', catWorking:'Memproses...', catClose:'Tutup', pdfBtn:'Simpan / bagikan PDF', pdfPage:'Halaman {i} dari {n}', pdfFail:'PDF gagal dibuat: {e}',
+    rdStart:'Tanggal mulai investasi (untuk CAGR, opsional)',
+    rdLots:'Rincian pembelian (opsional)', rdLotsHint:'Kalau satu baris terdiri dari beberapa kali beli, isi tanggal dan jumlah tiap pembelian agar CAGR akurat. Jumlah semua rincian harus sama dengan nilai investasi.', rdLotAdd:'+ Tambah pembelian', rdLotSum:'Total rincian {a} dari nilai investasi {b}', rdLotBad:'Isi tanggal dan jumlah di setiap baris rincian.', rdLotMismatch:'Total rincian harus sama dengan nilai investasi.',
+    hTitle:'Kesehatan keuangan', hVerdictGood:'Keuangan sehat', hVerdictOk:'Cukup sehat', hVerdictBad:'Perlu perhatian', hScoreDesc:'Skor {s} dari 100, dihitung dari indikator di bawah dan patokan umum perencana keuangan.', hColInd:'Indikator', hColVal:'Nilai', hColRef:'Patokan', hColStat:'Status', hStatGood:'Sehat', hStatOk:'Cukup', hStatBad:'Waspada', hSaving:'Rasio tabung (selisih / pemasukan)', hEmergency:'Dana darurat (saldo rekening / pengeluaran bulanan)', hBudget:'Pengeluaran terhadap anggaran', hInvest:'Porsi investasi dari total aset', hMonthsPos:'Bulan dengan arus kas positif', hMonths:'{n} bulan', hMonthsU:'bulan', hAdvTitle:'Saran:', hAdvSaving:'Naikkan rasio tabung dengan menekan pengeluaran terbesar atau menambah pemasukan.', hAdvEmergency:'Bangun dana darurat hingga 6 kali pengeluaran bulanan.', hAdvBudget:'Pengeluaran melebihi anggaran, tinjau kategori yang paling boros.', hAdvInvest:'Naikkan porsi investasi secara bertahap.', hAdvMonths:'Beberapa bulan pengeluaran melebihi pemasukan, cari pemicunya.', hNote:'Penilaian ini hanya patokan umum dari catatan aplikasi, bukan nasihat keuangan profesional.',
+    chMonthly:'Pemasukan dan pengeluaran per bulan', chCats:'Pengeluaran terbesar per kategori', chAssets:'Komposisi aset', chOthers:'Lainnya',
+    lhBtn:'Rekap LHKPN (tahun terpilih)', lhMapBtn:'Atur pemetaan LHKPN', lhTitle:'Rekap Penerimaan dan Pengeluaran Kas untuk LHKPN {y}', lhFile:'Rekap LHKPN {y}', lhH51:'Penerimaan dari Pekerjaan', lhH52:'Penerimaan dari Usaha dan Kekayaan', lhH53:'Penerimaan Lainnya', lhH61:'Pengeluaran Rutin', lhH62:'Pengeluaran Harta', lhH63:'Pengeluaran Lainnya', lhColType:'Jenis', lhColTotal:'Total', lhPN:'Penyelenggara Negara', lhSp:'Pasangan', lhOwner:'Pemilik rekening', lhSumTitle:'Ringkasan', lhTotIn:'Total penerimaan kas', lhTotOut:'Total pengeluaran kas', lhNote:'Angka berasal dari catatan di aplikasi untuk tahun yang dipilih di Beranda. Pembelian emas, SBN, dan reksadana masuk ke Pembelian/Perolehan Harta Baru, penjualannya ke Penjualan atau Pelepasan Harta. Penerimaan Pekerjaan dipisah Penyelenggara Negara dan Pasangan menurut pemilik rekening. Periksa kembali sebelum mengisi e-LHKPN.', lhMapTitle:'Pemetaan LHKPN', lhMapHint:'Pilih butir LHKPN untuk tiap kategori, dan siapa pemilik tiap rekening (untuk memisah penerimaan pekerjaan).',
     cost:'Modal beli', nowVal:'Nilai sekarang (setelah pajak, perkiraan)', gain:'Kenaikan', sbnTitle:'Surat berharga negara (SBN)', rdTitle:'Reksadana',
     sbnRow:'Beli {d}, jatuh tempo {t}, kupon {k}', rdRow:'{b}, modal {m}, hasil {h}', rdPrinc:'Nilai investasi (modal)', editRd:'Ubah reksadana', value:'Nilai', returns:'Hasil pengelolaan', product:'Produk', tapEdit:'Ketuk untuk mengubah nilai.',
     account:'Akun', signOut:'Keluar', appearance:'Tampilan', language:'Bahasa', theme:'Tema', themeAuto:'Otomatis', themeLight:'Terang', themeDark:'Gelap',
@@ -467,14 +477,17 @@ const L = {
     sellBad:'Jumlah harus lebih dari 0 dan tidak melebihi yang dimiliki.', sellNoProceeds:'Isi uang yang diterima.', sellNone:'Belum ada yang bisa dijual.', sold:'Penjualan dicatat: {a}',
     salesTitle:'Riwayat penjualan', noSales:'Belum ada penjualan.', profit:'Untung', loss:'Rugi', soldOf:'dijual {q}, modal {c}',
     costHelp:'Modal beli: total uang yang dulu dipakai membeli. Nilai sekarang: perkiraan hasil bila dijual hari ini sesuai harga di bawah, setelah pajak.',
-    gainAmt:'Kenaikan nilai', cagrTitle:'CAGR (pertumbuhan per tahun)', cagrGold:'Emas', cagrRd:'Reksadana', cagrAll:'Keseluruhan', cagrSheet:'Sheet: {v}', cagrNote:'CAGR emas dihitung otomatis dari tanggal dan harga beli. Reksadana dan keseluruhan diambil dari Sheet saat impor.',
+    gainAmt:'Kenaikan nilai', cagrTitle:'CAGR (pertumbuhan per tahun)', cagrGold:'Emas', cagrRd:'Reksadana', cagrAll:'Keseluruhan', cagrSheet:'Sheet: {v}', cagrNote:'CAGR dihitung dengan rumus XIRR (imbal hasil tahunan yang memperhitungkan tanggal tiap pembelian, hari per 365). Emas memakai tanggal dan harga beli tiap lot. Reksadana butuh rincian tanggal beli: ketuk produknya di daftar reksadana, lalu isi Rincian pembelian (boleh beberapa kali beli). Keseluruhan muncul kalau semua reksadana sudah bertanggal.',
     cagrShort:'CAGR keseluruhan {v}', allSpend:'Semua pengeluaran', seeAll:'Lihat semua ({n})', seeTop:'Tampilkan 5 teratas',
     demoLoginHint:'Mode demo: ketuk Masuk saja, tidak perlu kata sandi.', loginSub:'Masuk dengan akun keluarga',
     securityTitle:'Keamanan', lockName:'Kunci Face ID', lockHelp:'Aplikasi meminta Face ID setiap dibuka atau setelah ditinggal sebentar. Hanya berlaku di iPhone ini. Kalau Face ID gagal, tombol Keluar membuka jalur masuk dengan kata sandi.',
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockFailPin:'Face ID gagal atau dibatalkan. Masukkan PIN di bawah.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.9.0: PDF laporan kini dibuat langsung dan dibagikan ke Berkas atau WhatsApp (tombol Cetak tidak berfungsi di iPhone). Kelola kategori pemasukan dan pengeluaran: tambah, ubah nama, kata kunci yang langsung memindahkan transaksi, gabung kategori, dan deteksi kategori kembar seperti Others.',
+    hist:['2.10.0: grafik di PDF laporan, penilaian kesehatan keuangan (skor dan indikator), dan Rekap LHKPN (penerimaan dan pengeluaran kas setahun sesuai butir e-LHKPN, dengan rincian dan PDF).',
+          '2.9.2: reksadana bisa dirinci per pembelian (tanggal dan jumlah) agar CAGR akurat; beli tambahan otomatis tercatat.',
+          '2.9.1: CAGR kini dihitung dengan XIRR dari tanggal dan modal tiap pembelian (emas otomatis, reksadana lewat tanggal mulai); angka Sheet yang tidak cocok dihapus.',
+          '2.9.0: PDF laporan kini dibuat langsung dan dibagikan ke Berkas atau WhatsApp (tombol Cetak tidak berfungsi di iPhone). Kelola kategori pemasukan dan pengeluaran: tambah, ubah nama, kata kunci yang langsung memindahkan transaksi, gabung kategori, dan deteksi kategori kembar seperti Others.',
           '2.8.1: perbaikan pembaca e-statement PDF di Safari iPhone (error undefined is not a function).',
           '2.8.0: impor e-statement PDF (Mandiri, BNI, BRI, BSI, termasuk yang berkata sandi) dengan daftar yang bisa dipilih masukkan atau hapus, pengeluaran atau pemasukan, dan kategori. Kunci PIN 6 angka sebagai cadangan Face ID. Pilihan Ingat email saya di halaman masuk.',
           '2.7.2: nilai lot Antam, UBS, dan Dinar dibulatkan ke bawah ke ribuan, sama seperti Sheet.',
@@ -526,6 +539,11 @@ const L = {
     pinWrong:'Wrong PIN.', pinBad:'The PIN must be 6 digits.', pinMismatch:'The two PINs do not match.', pinSaved:'PIN saved', pinOffDone:'PIN turned off', pinFail:'The PIN could not be saved in this browser.',
     pinWait:'Too many wrong tries. Try again in {s} seconds.', lockDescPin:'Enter your PIN to see your finances.', lockDescBoth:'Unlock with Face ID, or enter your PIN if Face ID does not work.', rememberMe:'Remember my email',
     catBtn:'Manage categories', catTitle:'Manage categories', catAdd:'+ Add category', catNewTitle:'New category', catEditTitle:'Edit category', catName:'Category name', catKw:'Keywords (comma separated)', catKwHint:'Every transaction whose note contains a keyword moves to this category right away. New entries are suggested here too.', catMerge:'Merge into another category', catKwCount:'{n} keywords', catDupTitle:'Duplicate categories: {list}', catDupBtn:'Merge into 1 ({to})', catDupSure:'Tap once more to merge', catConfirm:'{n} transactions will move to "{c}". Tap Save again to continue.', catConfirmMerge:'{n} transactions from "{a}" will move to "{c}", then "{a}" is removed. Tap Save again to continue.', catExists:'That category name already exists', catNoName:'Enter a category name', catDone:'Category saved, {n} transactions moved', catWorking:'Working...', catClose:'Close', pdfBtn:'Save / share PDF', pdfPage:'Page {i} of {n}', pdfFail:'Could not create the PDF: {e}',
+    rdStart:'Investment start date (for CAGR, optional)',
+    rdLots:'Purchase breakdown (optional)', rdLotsHint:'If one line was bought in several purchases, enter each date and amount for an accurate CAGR. The breakdown must add up to the amount invested.', rdLotAdd:'+ Add purchase', rdLotSum:'Breakdown total {a} of amount invested {b}', rdLotBad:'Fill in a date and an amount on every breakdown line.', rdLotMismatch:'The breakdown must add up to the amount invested.',
+    hTitle:'Financial health', hVerdictGood:'Financially healthy', hVerdictOk:'Fairly healthy', hVerdictBad:'Needs attention', hScoreDesc:'Score {s} of 100, based on the indicators below and common financial-planning benchmarks.', hColInd:'Indicator', hColVal:'Value', hColRef:'Benchmark', hColStat:'Status', hStatGood:'Healthy', hStatOk:'Fair', hStatBad:'Watch out', hSaving:'Savings rate (net / income)', hEmergency:'Emergency fund (account balances / monthly spending)', hBudget:'Spending vs budget', hInvest:'Investments as share of total assets', hMonthsPos:'Months with positive cash flow', hMonths:'{n} months', hMonthsU:'months', hAdvTitle:'Tips:', hAdvSaving:'Raise the savings rate by cutting the biggest expenses or adding income.', hAdvEmergency:'Build an emergency fund of 6 months of spending.', hAdvBudget:'Spending is over budget, review the costliest categories.', hAdvInvest:'Raise the investment share gradually.', hAdvMonths:'Some months spent more than earned, find the cause.', hNote:'This assessment is only a general benchmark from the app records, not professional financial advice.',
+    chMonthly:'Income and expenses per month', chCats:'Top expenses by category', chAssets:'Asset composition', chOthers:'Others',
+    lhBtn:'LHKPN summary (selected year)', lhMapBtn:'Set LHKPN mapping', lhTitle:'Cash Receipts and Expenditures Summary for LHKPN {y}', lhFile:'LHKPN summary {y}', lhH51:'Income from Employment', lhH52:'Income from Business and Assets', lhH53:'Other Receipts', lhH61:'Routine Expenses', lhH62:'Asset Expenses', lhH63:'Other Expenses', lhColType:'Type', lhColTotal:'Total', lhPN:'State Official', lhSp:'Spouse', lhOwner:'Account owner', lhSumTitle:'Summary', lhTotIn:'Total cash receipts', lhTotOut:'Total cash expenses', lhNote:'Figures come from the records in the app for the year selected on Home. Purchases of gold, SBN and mutual funds go to Acquisition of New Assets, and their sales to Sale or Disposal of Assets. Employment income is split between State Official and Spouse by account owner. Double-check before filling in e-LHKPN.', lhMapTitle:'LHKPN mapping', lhMapHint:'Pick the LHKPN line for each category, and who owns each account (to split employment income).',
     cost:'Cost basis', nowVal:'Current value (after tax, estimate)', gain:'Gain', sbnTitle:'Government bonds (SBN)', rdTitle:'Mutual funds',
     sbnRow:'Bought {d}, matures {t}, coupon {k}', rdRow:'{b}, invested {m}, returns {h}', rdPrinc:'Amount invested', editRd:'Edit mutual fund', value:'Value', returns:'Returns', product:'Product', tapEdit:'Tap to edit the value.',
     account:'Account', signOut:'Sign out', appearance:'Appearance', language:'Language', theme:'Theme', themeAuto:'Automatic', themeLight:'Light', themeDark:'Dark',
@@ -560,14 +578,17 @@ const L = {
     sellBad:'The amount must be above 0 and not more than you own.', sellNoProceeds:'Enter the money received.', sellNone:'Nothing to sell yet.', sold:'Sale recorded: {a}',
     salesTitle:'Sales history', noSales:'No sales yet.', profit:'Profit', loss:'Loss', soldOf:'sold {q}, cost {c}',
     costHelp:'Cost basis: the total money originally spent buying. Current value: estimated proceeds if sold today at the prices below, after tax.',
-    gainAmt:'Value gain', cagrTitle:'CAGR (growth per year)', cagrGold:'Gold', cagrRd:'Mutual funds', cagrAll:'Overall', cagrSheet:'Sheet: {v}', cagrNote:'Gold CAGR is calculated from purchase dates and prices. Mutual funds and overall come from the Sheet at import time.',
+    gainAmt:'Value gain', cagrTitle:'CAGR (growth per year)', cagrGold:'Gold', cagrRd:'Mutual funds', cagrAll:'Overall', cagrSheet:'Sheet: {v}', cagrNote:'CAGR uses the XIRR formula (annualized return that accounts for each purchase date, days/365). Gold uses each lot\'s date and price. Mutual funds need purchase dates: tap the product in the mutual fund list and fill in the Purchase breakdown (several purchases are fine). Overall appears once every mutual fund has a date.',
     cagrShort:'Overall CAGR {v}', allSpend:'All expenses', seeAll:'See all ({n})', seeTop:'Show top 5',
     demoLoginHint:'Demo mode: just tap Sign in, no password needed.', loginSub:'Sign in with your family account',
     securityTitle:'Security', lockName:'Face ID lock', lockHelp:'The app asks for Face ID whenever it opens or after being away for a moment. It only applies to this iPhone. If Face ID fails, the Sign out button opens the password route.',
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockFailPin:'Face ID failed or was cancelled. Enter your PIN below.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.9.0: the report PDF is now built in the app and shared to Files or WhatsApp (Print does not work on iPhone). Manage income and expense categories: add, rename, keywords that instantly move transactions, merge, and duplicate detection such as Others.',
+    hist:['2.10.0: charts in the report PDF, a financial health assessment (score and indicators), and an LHKPN summary (yearly cash receipts and expenses by e-LHKPN line, with details and PDF).',
+          '2.9.2: mutual funds can be broken down per purchase (date and amount) for an accurate CAGR; top-ups are recorded automatically.',
+          '2.9.1: CAGR now uses XIRR from each purchase date and amount (gold automatic, mutual funds via start date); the mismatching Sheet figures were removed.',
+          '2.9.0: the report PDF is now built in the app and shared to Files or WhatsApp (Print does not work on iPhone). Manage income and expense categories: add, rename, keywords that instantly move transactions, merge, and duplicate detection such as Others.',
           '2.8.1: fix for the e-statement PDF reader on iPhone Safari (undefined is not a function error).',
           '2.8.0: e-statement PDF import (Mandiri, BNI, BRI, BSI, including password-protected files) with a list to keep or delete, set expense or income, and pick the category. A 6-digit PIN lock as a Face ID backup. A Remember my email option on the sign-in page.',
           '2.7.2: Antam, UBS and Dinar lot values are rounded down to the thousand, same as the Sheet.',
@@ -906,16 +927,35 @@ function parseLotDate(str){
   if (!m) return null; const mo = MABR[m[2].toLowerCase()]; if (mo === undefined) return null;
   return new Date(Number(m[3]), mo, Number(m[1]));
 }
-function goldCagr(){
-  const rows = goldCalc().lots.map(l => ({d:parseLotDate(l.tgl), c:Number(l.beli) || 0, v:l.net})).filter(x => x.d && x.c > 0);
-  if (!rows.length) return null;
-  const val = sum(rows, x => x.v), now = Date.now();
-  const yrs = rows.map(x => Math.max((now - x.d.getTime()) / 31557600000, 0.05));
-  const f = r => sum(rows.map((x, i) => x.c * Math.pow(1 + r, yrs[i]))) - val;
-  let lo = -0.95, hi = 10;
-  for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (f(mid) > 0) hi = mid; else lo = mid; }
+/* CAGR yang benar untuk beli bertahap = XIRR (imbal hasil tahunan berbobot waktu uang, hari/365 seperti Excel) */
+function xirr(flows){
+  if (!flows.some(f => f.a < 0) || !flows.some(f => f.a > 0)) return null;
+  const d0 = Math.min(...flows.map(f => f.d.getTime())), yr = f => (f.d.getTime() - d0) / 31536000000;
+  const npv = r => sum(flows.map(f => f.a / Math.pow(1 + r, yr(f))));
+  let lo = -0.99, hi = 100; if (npv(lo) * npv(hi) > 0) return null;
+  for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (npv(lo) * npv(mid) <= 0) hi = mid; else lo = mid; }
   return (lo + hi) / 2;
 }
+const parseIsoDate = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; };
+function goldFlows(){
+  const now = new Date(), f = [];
+  goldCalc().lots.forEach(l => { const d = parseLotDate(l.tgl), c = Number(l.beli) || 0; if (d && c > 0) { f.push({d, a:-c}); f.push({d:now, a:l.net}); } });
+  return f;
+}
+const rdLots = r => (r.lots && r.lots.length) ? r.lots : (r.tgl ? [{tgl:r.tgl, nilai:Number(r.nilai) || 0}] : []);
+const rdLotsOk = r => { const l = rdLots(r); return l.length > 0 && Math.abs(sum(l, x => Number(x.nilai) || 0) - (Number(r.nilai) || 0)) < 1000; };
+function rdFlows(){
+  const now = new Date(), f = []; let missing = false;
+  (S.inv.rd || []).forEach(r => {
+    if (!((Number(r.nilai) || 0) > 0)) return;
+    if (!rdLotsOk(r) || rdLots(r).some(l => !parseIsoDate(l.tgl))) { missing = true; return; }
+    rdLots(r).forEach(l => f.push({d:parseIsoDate(l.tgl), a:-(Number(l.nilai) || 0)})); f.push({d:now, a:rdVal(r)});
+  });
+  return {f, missing};
+}
+const goldCagr = () => xirr(goldFlows());
+const rdCagr = () => xirr(rdFlows().f);
+function allCagr(){ const r = rdFlows(); return r.missing ? null : xirr(goldFlows().concat(r.f)); }
 const rdVal = r => (Number(r.nilai) || 0) + (Number(r.hasil) || 0);
 function assets(){
   const cash = sum(Object.values(S.bal || {}));
@@ -953,7 +993,7 @@ function renderHome(){
   h += `<div class="card hero"><small>${esc(t('totalAssets'))}</small><div class="big num">${rp(A.total)}</div>
     <div class="sub num">${esc(t('cash'))} ${rp(A.cash)}, ${esc(t('invest'))} ${rp(A.inv)}</div>
     ${S.cfg.freedomLimit > 0 ? `<div class="meter"><i style="width:${Math.min(ff * 100, 100)}%"></i></div><div class="sub">${esc(t('ffLabel', {p:pct(ff), v:rpC(S.cfg.freedomLimit)}))}</div>` : ''}
-    ${(S.inv.cagr || {}).overall ? `<div class="sub" style="margin-top:4px">${esc(t('cagrShort', {v:pct(S.inv.cagr.overall)}))}</div>` : ''}</div>`;
+    ${allCagr() != null ? `<div class="sub" style="margin-top:4px">${esc(t('cagrShort', {v:pct(allCagr())}))}</div>` : ''}</div>`;
 
   const dim = m ? new Date(y, m, 0).getDate() : 365;
   const isCur = y === nowD.getFullYear() && m === nowD.getMonth() + 1;
@@ -1130,9 +1170,9 @@ function renderAssets(){
   let h = `<div class="card hero"><small>${esc(t('totalAssets'))}</small><div class="big num">${rp(A.total)}</div></div>
     <div class="card"><h3><span>${esc(t('comp'))}</span></h3>${compBlock(A)}</div>`;
 
-  const gc = goldCagr(), ic = S.inv.cagr || {};
+  const gc = goldCagr(), rc = rdCagr(), ac = allCagr();
   const cg = (lbl, v, sheet) => `<div><small>${esc(lbl)}</small><b class="num">${v == null || v === 0 ? '-' : pct(v)}</b>${sheet ? `<div class="sub">${esc(t('cagrSheet', {v:pct(sheet)}))}</div>` : ''}</div>`;
-  h += `<div class="card"><h3><span>${esc(t('cagrTitle'))}</span></h3><div class="stats">${cg(t('cagrAll'), ic.overall)}${cg(t('cagrGold'), gc, ic.gold)}${cg(t('cagrRd'), ic.rd)}</div><div class="hint">${esc(t('cagrNote'))}</div></div>`;
+  h += `<div class="card"><h3><span>${esc(t('cagrTitle'))}</span></h3><div class="stats">${cg(t('cagrAll'), ac)}${cg(t('cagrGold'), gc)}${cg(t('cagrRd'), rc)}</div><div class="hint">${esc(t('cagrNote'))}</div></div>`;
 
   h += `<div class="card"><h3><span>${esc(t('goldTitle'))}</span><b class="num">${rp(g.net)}</b></h3>
     <div class="stats two"><div><small>${esc(t('cost'))}</small><b class="num">${rp(g.beli)}</b></div>
@@ -1179,11 +1219,35 @@ $('#assetsBody').addEventListener('click', e => {
   const bb = e.target.closest('[data-buy]'); if (bb) { buyForm(bb.dataset.buy); return; }
   const sb = e.target.closest('[data-sell]'); if (sb) { sellForm(sb.dataset.sell); return; }
   const r = e.target.closest('[data-rd]'); if (!r) return;
-  const i = Number(r.dataset.rd), it = S.inv.rd[i];
-  openForm({title:t('editRd'), sub:it.produk, fields:[{k:'nilai', type:'money', label:t('rdPrinc'), value:it.nilai}, {k:'hasil', type:'money', label:t('returns'), value:it.hasil}],
-    onSave: v => { const inv = JSON.parse(JSON.stringify(S.inv)); inv.rd[i].nilai = v.nilai; inv.rd[i].hasil = v.hasil;
-      Promise.resolve(store.saveInv(inv)).catch(er => toast(t('saveFail', {e:er.message}))); toast(t('updated')); }});
+  rdEdit(Number(r.dataset.rd));
 });
+function rdEdit(i){
+  const it = S.inv.rd[i], body = $('#sheetBody'), lots0 = rdLots(it).map(l => ({tgl:l.tgl, nilai:l.nilai}));
+  const rowHtml = l => `<div class="lot-row"><input type="date" class="ld" value="${esc(l.tgl || '')}"><input class="money num lv" inputmode="numeric" autocomplete="off" value="${l.nilai ? Number(l.nilai).toLocaleString(loc()) : ''}"><button type="button" class="lx" aria-label="x">\u00d7</button></div>`;
+  body.innerHTML = `<h3>${esc(t('editRd'))}</h3><div class="sub">${esc(it.produk)}</div>`
+    + fieldHtml({k:'nilai', type:'money', label:t('rdPrinc'), value:it.nilai}) + fieldHtml({k:'hasil', type:'money', label:t('returns'), value:it.hasil})
+    + `<label>${esc(t('rdLots'))}</label><div class="sub">${esc(t('rdLotsHint'))}</div><div id="lotRows">${lots0.map(rowHtml).join('')}</div>`
+    + `<button type="button" class="btn ghost" id="lotAdd" style="margin-top:8px">${esc(t('rdLotAdd'))}</button><div class="sub" id="lotSum"></div>`
+    + `<div class="err" id="fErr"></div><button class="btn" id="fSave">${esc(t('save'))}</button><button class="btn ghost" id="fCancel">${esc(t('cancel'))}</button>`;
+  $('#sheet').classList.add('on');
+  const rows = () => [...body.querySelectorAll('.lot-row')].map(r => ({tgl:r.querySelector('.ld').value, nilai:moneyVal(r.querySelector('.lv'))}));
+  const upd = () => {
+    const l = rows().filter(x => x.tgl || x.nilai), tot = sum(l, x => x.nilai), nv = moneyVal(body.querySelector('[data-k="nilai"]'));
+    $('#lotSum').className = 'sub' + (l.length && Math.abs(tot - nv) >= 1000 ? ' w' : ''); $('#lotSum').style.color = l.length && Math.abs(tot - nv) >= 1000 ? 'var(--bad)' : '';
+    $('#lotSum').textContent = l.length ? t('rdLotSum', {a:rp(tot), b:rp(nv)}) : '';
+  };
+  body.addEventListener('input', upd); body.addEventListener('click', e => { if (e.target.classList.contains('lx')) { e.target.closest('.lot-row').remove(); upd(); } });
+  $('#lotAdd').onclick = () => { $('#lotRows').insertAdjacentHTML('beforeend', rowHtml({tgl:today(), nilai:0})); upd(); };
+  $('#fCancel').onclick = closeSheet; upd();
+  $('#fSave').onclick = () => {
+    const nilai = moneyVal(body.querySelector('[data-k="nilai"]')), hasil = moneyVal(body.querySelector('[data-k="hasil"]')), l = rows().filter(x => x.tgl || x.nilai);
+    if (l.some(x => !x.tgl || !(x.nilai > 0))) { $('#fErr').textContent = t('rdLotBad'); return; }
+    if (l.length && Math.abs(sum(l, x => x.nilai) - nilai) >= 1000) { $('#fErr').textContent = t('rdLotMismatch'); return; }
+    const inv = JSON.parse(JSON.stringify(S.inv)); const x = inv.rd[i]; x.nilai = nilai; x.hasil = hasil; delete x.tgl;
+    if (l.length) x.lots = l.sort((a, b) => a.tgl < b.tgl ? -1 : 1); else delete x.lots;
+    Promise.resolve(store.saveInv(inv)).catch(er => toast(t('saveFail', {e:er.message}))); toast(t('updated')); closeSheet();
+  };
+}
 
 const LOT_MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 function fmtLotDate(iso){
@@ -1228,10 +1292,10 @@ function buyForm(kind){
         if (!(v.qty > 0)) return t('buyNoTotal');
         if (v.pick === newLbl) {
           if (!v.name) return t('buyNoName');
-          copy.rd = (copy.rd || []).concat([{produk:v.name, bank:v.bank, nilai:v.qty, hasil:0}]); label = t('rdTitle') + ' ' + v.name;
+          copy.rd = (copy.rd || []).concat([{produk:v.name, bank:v.bank, nilai:v.qty, hasil:0, lots:[{tgl:v.date, nilai:v.qty}]}]); label = t('rdTitle') + ' ' + v.name;
         } else {
           const it = copy.rd.find(x => x.produk === v.pick); if (!it) return t('buyNoName');
-          it.nilai = (Number(it.nilai) || 0) + v.qty; label = t('rdTitle') + ' ' + it.produk;
+          const lots0 = rdLots(it); it.nilai = (Number(it.nilai) || 0) + v.qty; if (lots0.length && rdLotsOk({nilai:it.nilai - v.qty, lots:lots0})) { it.lots = lots0.concat([{tgl:v.date, nilai:v.qty}]); delete it.tgl; } label = t('rdTitle') + ' ' + it.produk;
         }
         qtxt = rp(v.qty); cost = Math.round(v.qty);
       }
@@ -1303,7 +1367,14 @@ function buildReport(m, withTx){
   h += `<h2>${esc(t('repSummary'))}</h2><div class="kpi"><div><small>${esc(t('inLbl'))}</small><b class="pos">${rp(inc)}</b></div><div><small>${esc(t('outLbl'))}</small><b>${rp(exp)}</b></div>
     <div><small>${esc(t('netLbl'))}</small><b class="${net < 0 ? 'neg' : 'pos'}">${rp(net)}</b></div><div><small>${esc(t('rate'))}</small><b>${inc > 0 ? pct(net / inc) : '-'}</b></div></div>`;
 
+  const H = healthCalc(m, inc, exp, net, A, budgets, mult);
+  h += `<h2>${esc(t('hTitle'))}</h2>` + healthHtml(H);
+  if (!m) {
+    const mi0 = Array(12).fill(0), me0 = Array(12).fill(0); S.tx.forEach(x => { (x.type === 'income' ? mi0 : me0)[x.month - 1] += x.amt; });
+    h += chartHtml({t:'bars', title:t('chMonthly'), labels:M.map(n => n.slice(0, 3)), a:mi0, b:me0, la:t('inLbl'), lb:t('outLbl')});
+  }
   const eg = grp(exps);
+  if (eg.length) { const top = eg.slice(0, 8), rest = sum(eg.slice(8), x => x[1]); h += chartHtml({t:'hbar', title:t('chCats'), items:top.concat(rest > 0 ? [[t('chOthers'), rest]] : []).map(([c, v]) => [c, v, v / exp])}); }
   h += `<h2>${esc(t('repOutCat'))}</h2>` + (eg.length ? `<table><thead>${hasB ? th(t('category'), t('repBudgetCol'), t('repRealCol'), t('repShare')) : th(t('category'), t('repRealCol'), t('repShare'))}</thead><tbody>`
     + eg.map(([c, v]) => hasB ? td(esc(c), budgets[c] ? rp(budgets[c] * mult) : '-', rp(v), pct(v / exp)) : td(esc(c), rp(v), pct(v / exp))).join('')
     + `</tbody><tfoot>${hasB ? td(esc(t('repTotal')), rp(sum(Object.values(budgets)) * mult), rp(exp), '') : td(esc(t('repTotal')), rp(exp), '')}</tfoot></table>` : `<div class="note">${esc(t('repNoRows'))}</div>`);
@@ -1323,11 +1394,12 @@ function buildReport(m, withTx){
       + M.map((n, i) => td(esc(n), rp(mi[i]), rp(me[i]), sg(mi[i] - me[i]))).join('') + `</tbody></table>`;
   }
 
-  const gc = goldCagr(), ic = S.inv.cagr || {};
+  const gc = goldCagr(), rc = rdCagr(), ac = allCagr();
+  if (A.total > 0) h += chartHtml({t:'stack', title:t('chAssets'), items:[[t('cash'), A.cash], [t('goldTitle'), g.net], [t('sbnTitle'), A.sbn], [t('rdTitle'), A.rd]].filter(x => x[1] > 0)});
   h += `<h2>${esc(t('repAssetPos'))}</h2><table><thead>${th('', t('repCostCol'), t('repValCol'), t('repGainCol'))}</thead><tbody>`
     + td(esc(t('cash')), '', rp(A.cash), '') + td(esc(t('goldTitle')), rp(g.beli), rp(g.net), sg(g.net - g.beli))
     + td(esc(t('sbnTitle')), '', rp(A.sbn), '') + td(esc(t('rdTitle')), '', rp(A.rd), '') + `</tbody><tfoot>${td(esc(t('totalAssets')), '', rp(A.total), '')}</tfoot></table>`
-    + `<div class="note">${esc(t('cagrTitle'))}: ${esc(t('cagrAll'))} ${ic.overall ? pct(ic.overall) : '-'}, ${esc(t('cagrGold'))} ${gc == null ? '-' : pct(gc)}, ${esc(t('cagrRd'))} ${ic.rd ? pct(ic.rd) : '-'}</div>`;
+    + `<div class="note">${esc(t('cagrTitle'))}: ${esc(t('cagrAll'))} ${ac == null ? '-' : pct(ac)}, ${esc(t('cagrGold'))} ${gc == null ? '-' : pct(gc)}, ${esc(t('cagrRd'))} ${rc == null ? '-' : pct(rc)}</div>`;
 
   const glab = l => l.src === 'Dinar' ? l.berat + ' Dinar' : l.berat + ' ' + l.unit + ', ' + l.src;
   if (g.lots.length) h += `<h2>${esc(t('repGoldDetail'))}</h2><table><thead>${th(t('repBuyDate'), t('repColQty'), t('repCostCol'), t('repValCol'))}</thead><tbody>`
@@ -1349,6 +1421,7 @@ function buildReport(m, withTx){
   return h;
 }
 $('#repBtn').addEventListener('click', () => {
+  $('#repDoc').dataset.name = '';
   $('#repDoc').innerHTML = buildReport(Number($('#repMonth').value) || 0, $('#repTx').value === '1');
   $('#repPdf').textContent = t('pdfBtn'); $('#repPrint').textContent = t('reportPrint'); $('#repClose').textContent = t('reportClose'); $('#repHelp').textContent = t('reportHelp');
   $('#report').classList.add('on'); $('#report .rpage').scrollTop = 0;
@@ -1367,7 +1440,7 @@ const PDF_CP = {'\u20ac':0x80, '\u2026':0x85, '\u2018':0x91, '\u2019':0x92, '\u2
 const pdfCx = document.createElement('canvas').getContext('2d');
 function pdfW(s, size, bold){ pdfCx.font = (bold ? 'bold ' : '') + size + 'px Helvetica, Arial, "Liberation Sans", sans-serif'; return pdfCx.measureText(s).width; }
 function pdfHex(s){
-  let o = '';
+  let o = ''; s = String(s).replace(/\u2265/g, '>=').replace(/\u2264/g, '<=');
   for (const ch of String(s)) {
     let c = PDF_CP[ch];
     if (c === undefined) { c = ch.codePointAt(0); if (c === 160) c = 32; else if (c < 32 || (c > 126 && c < 160) || c > 255) c = 63; }
@@ -1438,7 +1511,7 @@ function pdfKpi(d, el){
   d.y += h + 8;
 }
 function pdfTable(d, tb){
-  const rowsOf = sec => [...tb.querySelectorAll(sec + ' > tr')].map(tr => [...tr.children].map(c => ({t:c.textContent.replace(/\s+/g, ' ').trim(), neg:!!c.querySelector('.neg'), pos:!!c.querySelector('.pos')})));
+  const rowsOf = sec => [...tb.querySelectorAll(sec + ' > tr')].map(tr => [...tr.children].map(c => ({t:c.textContent.replace(/\s+/g, ' ').trim(), neg:!!c.querySelector('.neg'), pos:!!c.querySelector('.pos'), warn:!!c.querySelector('.warn')})));
   const head = rowsOf('thead'), body = rowsOf('tbody'), foot = rowsOf('tfoot'), first = head[0] || body[0] || foot[0]; if (!first) return;
   const n = first.length, txt = tb.classList.contains('txt'), W = PDF_W - 2 * PDF_M, S1 = 8.5, pad = 4, lh = 10.5;
   const left = i => i === 0 || (txt && i < 3), wrapCol = txt ? 1 : 0, nat = Array(n).fill(0);
@@ -1453,7 +1526,7 @@ function pdfTable(d, tb){
     if (kind === 'head') d.fill(PDF_M, d.y, W, h, PDF_C.head);
     let x = PDF_M;
     cells.forEach((c, i) => {
-      const col = c.neg ? PDF_C.red : c.pos ? PDF_C.pos : PDF_C.ink;
+      const col = c.neg ? PDF_C.red : c.warn ? [0.7, 0.42, 0] : c.pos ? PDF_C.pos : PDF_C.ink;
       lines[i].forEach((l, k) => { d.txt(left(i) ? x + pad : x + cw[i] - pad - pdfW(l, S1, bold), d.y + 3 + k * lh, l, S1, bold, col); });
       x += cw[i];
     });
@@ -1468,10 +1541,12 @@ function reportPdfBytes(doc){
   const d = new PdfDoc();
   [...doc.children].forEach(el => {
     const tag = el.tagName, c = String(el.className || '');
-    if (tag === 'H1') { d.need(34); d.txt(PDF_M, d.y, el.textContent, 19, true, PDF_C.green); d.y += 25; }
+    if (tag === 'H1') { pdfWrap(el.textContent, PDF_W - 2 * PDF_M, 19, true).forEach(l => { d.need(26); d.txt(PDF_M, d.y, l, 19, true, PDF_C.green); d.y += 25; }); }
     else if (/\bmeta\b/.test(c)) { pdfPara(d, el.textContent, 9.5, PDF_C.grey, 12); d.y += 4; }
-    else if (tag === 'H2') { d.need(70); d.y += 8; d.txt(PDF_M, d.y, el.textContent, 12, true, PDF_C.green); d.y += 16; d.hline(PDF_M, PDF_W - PDF_M, d.y, PDF_C.green, 1.2); d.y += 6; }
+    else if (tag === 'H2') { d.need(100); d.y += 8; d.txt(PDF_M, d.y, el.textContent, 12, true, PDF_C.green); d.y += 16; d.hline(PDF_M, PDF_W - PDF_M, d.y, PDF_C.green, 1.2); d.y += 6; }
     else if (/\bkpi\b/.test(c)) pdfKpi(d, el);
+    else if (/\brchart\b/.test(c)) pdfChart(d, JSON.parse(el.dataset.c));
+    else if (/\brverdict\b/.test(c)) pdfVerdict(d, el);
     else if (tag === 'TABLE') pdfTable(d, el);
     else if (/\bnote\b/.test(c)) { d.y += 2; pdfPara(d, el.textContent, 8.5, PDF_C.grey, 11); d.y += 4; }
   });
@@ -1480,7 +1555,7 @@ function reportPdfBytes(doc){
 $('#repPdf').addEventListener('click', async () => {
   let bytes; try { bytes = reportPdfBytes($('#repDoc')); } catch (e) { console.error(e); toast(t('pdfFail', {e:e.message})); return; }
   const meta = $('#repDoc .meta'), per = (meta ? meta.textContent.split('\u00b7')[0] : '').replace(/[^\p{L}\p{N} .-]/gu, '').trim();
-  const name = ('Laporan Uang Keluarga ' + per).trim() + '.pdf', file = new File([bytes], name, {type:'application/pdf'});
+  const name = ($('#repDoc').dataset.name || ('Laporan Uang Keluarga ' + per)).trim() + '.pdf', file = new File([bytes], name, {type:'application/pdf'});
   if (navigator.canShare && navigator.canShare({files:[file]})) {
     try { await navigator.share({files:[file], title:name}); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
@@ -1593,6 +1668,185 @@ $('#note').addEventListener('input', e => {
 });
 $$('#addType button').forEach(b => b.addEventListener('click', () => { catTouched = false; }));
 $('#save').addEventListener('click', () => { catTouched = false; });
+
+/* =====================================================================
+   Grafik laporan, kesehatan keuangan, rekap LHKPN
+   ===================================================================== */
+const CH_COL = ['#1f5c45', '#c0562f', '#c9a227', '#3b6ea5', '#7a5ea8', '#4d9a8f', '#b0527a', '#6b7f75', '#999999'];
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
+const trunc = (s, n) => String(s).length > n ? String(s).slice(0, n - 1) + '\u2026' : String(s);
+const chartHtml = c => `<div class="rchart" data-c="${esc(JSON.stringify(c))}"><div class="ct">${esc(c.title)}</div>${chartSvg(c)}</div>`;
+function chartSvg(c){
+  const W = 560; let s = '', H = 0;
+  if (c.t === 'bars') {
+    H = 170; const mx = Math.max(1, ...c.a, ...c.b), x0 = 8, pw = W - 16, bw = pw / c.labels.length;
+    for (let g = 0; g <= 4; g++) { const y = 20 + 110 - g * 27.5; s += `<line x1="${x0}" x2="${W - 8}" y1="${y}" y2="${y}" stroke="#e3e8e4"/>`; }
+    c.labels.forEach((l, i) => {
+      const x = x0 + i * bw, h1 = c.a[i] / mx * 110, h2 = c.b[i] / mx * 110;
+      s += `<rect x="${x + bw * .12}" y="${130 - h1}" width="${bw * .38}" height="${h1}" fill="${CH_COL[0]}"/><rect x="${x + bw * .5}" y="${130 - h2}" width="${bw * .38}" height="${h2}" fill="${CH_COL[1]}"/>`
+        + `<text x="${x + bw / 2}" y="146" font-size="10" text-anchor="middle" fill="#555">${esc(l)}</text>`;
+    });
+    s += `<rect x="8" y="158" width="9" height="9" fill="${CH_COL[0]}"/><text x="21" y="166" font-size="10" fill="#333">${esc(c.la)}</text><rect x="120" y="158" width="9" height="9" fill="${CH_COL[1]}"/><text x="133" y="166" font-size="10" fill="#333">${esc(c.lb)}</text><text x="${W - 8}" y="14" font-size="10" text-anchor="end" fill="#555">max ${esc(rp(mx))}</text>`;
+  } else if (c.t === 'hbar') {
+    const mx = Math.max(1, ...c.items.map(x => x[1])); H = c.items.length * 20 + 4;
+    c.items.forEach((x, i) => {
+      const y = 4 + i * 20, bl = (x[1] / mx) * 250;
+      s += `<text x="0" y="${y + 12}" font-size="11" fill="#222">${esc(trunc(x[0], 24))}</text><rect x="170" y="${y + 2}" width="${Math.max(1, bl)}" height="13" rx="2" fill="${CH_COL[i % CH_COL.length]}"/><text x="${W}" y="${y + 12}" font-size="11" text-anchor="end" fill="#333">${esc(rp(x[1]))} (${esc(pct(x[2]))})</text>`;
+    });
+  } else if (c.t === 'stack') {
+    const tot = Math.max(1, sum(c.items, x => x[1])); let x = 0; H = 30 + Math.ceil(c.items.length / 2) * 18;
+    c.items.forEach((it, i) => { const w = it[1] / tot * W; s += `<rect x="${x}" y="2" width="${Math.max(0, w)}" height="20" fill="${CH_COL[i % CH_COL.length]}"/>`; x += w; });
+    c.items.forEach((it, i) => { const lx = (i % 2) * (W / 2), ly = 40 + Math.floor(i / 2) * 18; s += `<rect x="${lx}" y="${ly - 9}" width="9" height="9" fill="${CH_COL[i % CH_COL.length]}"/><text x="${lx + 14}" y="${ly}" font-size="11" fill="#222">${esc(it[0])}: ${esc(rp(it[1]))} (${esc(pct(it[1] / tot))})</text>`; });
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${s}</svg>`;
+}
+function pdfChart(d, c){
+  const W = PDF_W - 2 * PDF_M, X = PDF_M;
+  const need = c.t === 'bars' ? 150 : c.t === 'hbar' ? c.items.length * 15 + 26 : 34 + Math.ceil(c.items.length / 2) * 13 + 8;
+  d.need(need + 10); d.txt(X, d.y, c.title, 9.5, true, PDF_C.ink); d.y += 15;
+  if (c.t === 'bars') {
+    const mx = Math.max(1, ...c.a, ...c.b), ph = 95, top = d.y, bw = W / c.labels.length;
+    for (let g = 0; g <= 4; g++) d.hline(X, X + W, top + ph - g * ph / 4, PDF_C.line, 0.4);
+    d.txt(X + W - pdfW('max ' + rp(mx), 7, false), top - 12, 'max ' + rp(mx), 7, false, PDF_C.grey);
+    c.labels.forEach((l, i) => {
+      const x = X + i * bw, h1 = c.a[i] / mx * ph, h2 = c.b[i] / mx * ph;
+      if (h1 > 0) d.fill(x + bw * .12, top + ph - h1, bw * .38, h1, hexRgb(CH_COL[0]));
+      if (h2 > 0) d.fill(x + bw * .5, top + ph - h2, bw * .38, h2, hexRgb(CH_COL[1]));
+      d.txt(x + bw / 2 - pdfW(l, 7, false) / 2, top + ph + 3, l, 7, false, PDF_C.grey);
+    });
+    const ly = top + ph + 16;
+    d.fill(X, ly, 7, 7, hexRgb(CH_COL[0])); d.txt(X + 11, ly - 0.5, c.la, 7.5, false, PDF_C.ink);
+    d.fill(X + 110, ly, 7, 7, hexRgb(CH_COL[1])); d.txt(X + 121, ly - 0.5, c.lb, 7.5, false, PDF_C.ink);
+    d.y = ly + 14;
+  } else if (c.t === 'hbar') {
+    const mx = Math.max(1, ...c.items.map(x => x[1])), bx = X + 120, bmax = W - 120 - 120;
+    c.items.forEach((it, i) => {
+      d.txt(X, d.y + 1, trunc(it[0], 26), 8, false, PDF_C.ink); d.fill(bx, d.y + 1, Math.max(1, it[1] / mx * bmax), 9, hexRgb(CH_COL[i % CH_COL.length]));
+      const v = rp(it[1]) + ' (' + pct(it[2]) + ')'; d.txt(X + W - pdfW(v, 8, false), d.y + 1, v, 8, false, PDF_C.ink); d.y += 15;
+    });
+    d.y += 6;
+  } else {
+    const tot = Math.max(1, sum(c.items, x => x[1])); let x = X;
+    c.items.forEach((it, i) => { const w = it[1] / tot * W; if (w > 0) d.fill(x, d.y, w, 14, hexRgb(CH_COL[i % CH_COL.length])); x += w; });
+    d.y += 22;
+    c.items.forEach((it, i) => {
+      const lx = X + (i % 2) * (W / 2), ly = d.y + Math.floor(i / 2) * 13; d.fill(lx, ly + 1, 7, 7, hexRgb(CH_COL[i % CH_COL.length]));
+      d.txt(lx + 11, ly, trunc(it[0] + ': ' + rp(it[1]) + ' (' + pct(it[1] / tot) + ')', 52), 8, false, PDF_C.ink);
+    });
+    d.y += Math.ceil(c.items.length / 2) * 13 + 8;
+  }
+}
+function pdfVerdict(d, el){
+  const sc = Number(el.dataset.s), k = el.dataset.k, col = k === 'pos' ? PDF_C.pos : k === 'warn' ? [0.7, 0.42, 0] : PDF_C.red, W = PDF_W - 2 * PDF_M, h = 78;
+  d.need(h + 8); d.stroke(PDF_M, d.y, W, h, PDF_C.box);
+  d.txt(PDF_M + 12, d.y + 10, String(sc), 30, true, col); d.txt(PDF_M + 12 + pdfW(String(sc), 30, true) + 3, d.y + 28, '/100', 9, false, PDF_C.grey);
+  d.txt(PDF_M + 110, d.y + 9, el.querySelector('b').textContent, 12, true, col);
+  pdfWrap(el.querySelector('span').textContent, W - 125, 8.5, false).slice(0, 3).forEach((l, i) => d.txt(PDF_M + 110, d.y + 26 + i * 11, l, 8.5, false, PDF_C.grey));
+  const gx = PDF_M + 12, gw = W - 24, gy = d.y + 62;
+  d.fill(gx, gy, gw * .5, 6, [0.85, 0.45, 0.4]); d.fill(gx + gw * .5, gy, gw * .25, 6, [0.9, 0.7, 0.3]); d.fill(gx + gw * .75, gy, gw * .25, 6, [0.45, 0.72, 0.5]);
+  d.fill(gx + gw * sc / 100 - 1, gy - 3, 2.5, 12, PDF_C.ink);
+  d.y += h + 10;
+}
+
+function healthCalc(m, inc, exp, net, A, budgets, mult){
+  const it = [], lv = (v, good, ok, rev) => rev ? (v <= good ? 2 : v <= ok ? 1 : 0) : (v >= good ? 2 : v >= ok ? 1 : 0);
+  if (inc > 0) { const r = net / inc; it.push({k:'hSaving', val:pct(r), ref:'\u2265 20%', l:lv(r, .2, .1), adv:'hAdvSaving'}); }
+  const sm = new Set(S.tx.filter(x => x.type === 'expense' && (!m || x.month === m)).map(x => x.month)).size;
+  if (exp > 0 && sm > 0) { const mo = A.cash / (exp / sm); it.push({k:'hEmergency', val:t('hMonths', {n:mo.toFixed(1).replace('.', ',')}), ref:'\u2265 6 ' + t('hMonthsU'), l:lv(mo, 6, 3), adv:'hAdvEmergency'}); }
+  const bt = sum(Object.values(budgets)) * mult;
+  if (bt > 0 && exp > 0) { const r = exp / bt; it.push({k:'hBudget', val:pct(r), ref:'\u2264 100%', l:lv(r, 1, 1.1, true), adv:'hAdvBudget'}); }
+  if (A.total > 0) { const r = A.inv / A.total; it.push({k:'hInvest', val:pct(r), ref:'\u2265 30%', l:lv(r, .3, .15), adv:'hAdvInvest'}); }
+  if (!m) {
+    const mi = Array(12).fill(0), me = Array(12).fill(0), has = Array(12).fill(false);
+    S.tx.forEach(x => { (x.type === 'income' ? mi : me)[x.month - 1] += x.amt; has[x.month - 1] = true; });
+    const act = has.filter(Boolean).length, pos = mi.filter((v, i) => has[i] && v >= me[i]).length;
+    if (act >= 2) it.push({k:'hMonthsPos', val:pos + ' / ' + act, ref:'\u2265 80%', l:lv(pos / act, .8, .6), adv:'hAdvMonths'});
+  }
+  const score = it.length ? Math.round(sum(it, x => [30, 65, 100][x.l]) / it.length) : 0;
+  return {items:it, score, level:score >= 75 ? 2 : score >= 50 ? 1 : 0};
+}
+const HL_CLS = ['neg', 'warn', 'pos'];
+function healthHtml(H){
+  if (!H.items.length) return `<div class="note">${esc(t('repNoRows'))}</div>`;
+  const k = HL_CLS[H.level], label = t(['hVerdictBad', 'hVerdictOk', 'hVerdictGood'][H.level]), advice = H.items.filter(x => x.l < 2).map(x => t(x.adv));
+  let h = `<div class="rverdict ${k}" data-s="${H.score}" data-k="${k}"><b>${esc(label)}</b><span>${esc(t('hScoreDesc', {s:H.score}))}</span></div>`
+    + `<table><thead><tr><th>${esc(t('hColInd'))}</th><th class="r">${esc(t('hColVal'))}</th><th class="r">${esc(t('hColRef'))}</th><th class="r">${esc(t('hColStat'))}</th></tr></thead><tbody>`
+    + H.items.map(x => `<tr><td>${esc(t(x.k))}</td><td class="r">${esc(x.val)}</td><td class="r">${esc(x.ref)}</td><td class="r"><span class="${HL_CLS[x.l]}">${esc(t(['hStatBad', 'hStatOk', 'hStatGood'][x.l]))}</span></td></tr>`).join('') + '</tbody></table>';
+  if (advice.length) h += `<div class="note">${esc(t('hAdvTitle'))} ${esc(advice.join(' '))}</div>`;
+  return h + `<div class="note">${esc(t('hNote'))}</div>`;
+}
+
+/* ---------- LHKPN ---------- */
+const LH = {
+  income:[
+    ['5.1', 'lhH51', true, [['w1', 'Gaji dan Tunjangan'], ['w2', 'Penghasilan dari Profesi/Keahlian'], ['w3', 'Honorarium'], ['w4', 'Tantiem, Bonus, Jasa Produksi, THR'], ['w5', 'Penerimaan Pekerjaan Lainnya']]],
+    ['5.2', 'lhH52', false, [['u1', 'Hasil Investasi dalam Surat Berharga'], ['u2', 'Hasil Usaha/Sewa'], ['u3', 'Bunga Tabungan/Deposito dan Lainnya'], ['u4', 'Penjualan atau Pelepasan Harta'], ['u5', 'Penerimaan Lainnya']]],
+    ['5.3', 'lhH53', false, [['l1', 'Penerimaan Hutang'], ['l2', 'Penerimaan Warisan'], ['l3', 'Penerimaan Hibah/Hadiah'], ['l4', 'Lainnya']]]],
+  expense:[
+    ['6.1', 'lhH61', false, [['r1', 'Biaya Rumah Tangga (termasuk transportasi, pendidikan, kesehatan, rekreasi, pembayaran kartu kredit)'], ['r2', 'Biaya Sosial (antara lain keagamaan, zakat, infaq, sumbangan lain)'], ['r3', 'Pembayaran Pajak (antara lain PBB, kendaraan, pajak daerah, pajak lain)'], ['r4', 'Pengeluaran Rutin Lainnya']]],
+    ['6.2', 'lhH62', false, [['h1', 'Pembelian/Perolehan Harta Baru'], ['h2', 'Pemeliharaan/Modifikasi/Rehabilitasi Harta'], ['h3', 'Pengeluaran Non Rutin Lainnya']]],
+    ['6.3', 'lhH63', false, [['x1', 'Biaya Pengurusan Waris/Hibah/Hadiah'], ['x2', 'Pelunasan/Angsuran Hutang'], ['x3', 'Pengeluaran Lainnya']]]]
+};
+const lhLines = ty => { const o = []; LH[ty].forEach(([n, , , ls]) => ls.forEach(([k, lbl], i) => o.push({k, label:n + '.' + (i + 1) + ' ' + lbl, short:lbl}))); return o; };
+function lhGuess(ty, cat){
+  const c = String(cat).toLowerCase();
+  if (ty === 'income') {
+    if (/gaji|salary/.test(c)) return 'w1'; if (/bonus|thr|tantiem/.test(c)) return 'w4'; if (/honor/.test(c)) return 'w3'; if (/profesi|freelance/.test(c)) return 'w2';
+    if (/dividen|saham|sbn|kupon|reksa/.test(c)) return 'u1'; if (/sewa|usaha|bisnis/.test(c)) return 'u2'; if (/bunga|deposito|bagi hasil/.test(c)) return 'u3';
+    if (/jual|penjualan/.test(c)) return 'u4'; if (/hibah|hadiah/.test(c)) return 'l3'; if (/waris/.test(c)) return 'l2'; if (/hutang|utang|pinjam/.test(c)) return 'l1';
+    return 'u5';
+  }
+  if (/zakat|keagamaan|sedekah|infak|infaq|donasi|sumbang|qurban|sosial/.test(c)) return 'r2'; if (/pajak|pbb|stnk/.test(c)) return 'r3';
+  if (/cicil|angsur|hutang|utang/.test(c)) return 'x2'; if (/renovasi|perbaikan rumah|servis kendaraan/.test(c)) return 'h2';
+  return 'r1';
+}
+const lhOwnerOf = bank => { const o = (S.cfg.lhkpnOwner || {})[bank]; if (o) return o; return /\b(ibu|istri|wife|pasangan)\b/i.test(String(bank).split(/\s[-\u2013]\s/).slice(1).join(' ')) ? 'sp' : 'pn'; };
+const lhKeyOf = (ty, cat) => ((S.cfg.lhkpnMap || {})[ty] || {})[cat] || lhGuess(ty, cat);
+function buildLhkpn(){
+  const y = S.year, M = {income:{}, expense:{}}, det = {};
+  const add = (ty, key, own, cat, amt) => { const L = (M[ty][key] = M[ty][key] || {pn:0, sp:0}); L[own] += amt; const dk = ty + key; det[dk] = det[dk] || {}; const E = (det[dk][cat] = det[dk][cat] || {pn:0, sp:0}); E[own] += amt; };
+  S.tx.filter(x => x.year === y || Number(String(x.date).slice(0, 4)) === y).forEach(x => add(x.type, lhKeyOf(x.type, x.cat), x.type === 'income' ? lhOwnerOf(x.bank) : 'pn', x.cat, x.amt));
+  const sameY = d => String(d || '').slice(0, 4) === String(y);
+  (S.inv.buys || []).filter(b => sameY(b.date)).forEach(b => add('expense', 'h1', 'pn', String(b.label || b.kind), Number(b.cost) || 0));
+  (S.inv.sales || []).filter(b => sameY(b.date)).forEach(b => add('income', 'u4', 'pn', String(b.label || ''), Number(b.proceeds) || 0));
+  const dstr = new Date().toLocaleDateString(loc(), {day:'numeric', month:'long', year:'numeric'}), who = S.user ? (S.user.name || nameOf(S.user.email)) : '';
+  const tot = o => (o ? o.pn + o.sp : 0);
+  const th = (...c) => '<tr>' + c.map((x, i) => `<th${i ? ' class="r"' : ''}>${esc(x)}</th>`).join('') + '</tr>', td = (...c) => '<tr>' + c.map((x, i) => `<td${i ? ' class="r"' : ''}>${x}</td>`).join('') + '</tr>';
+  let h = `<h1>${esc(t('lhTitle', {y}))}</h1><div class="meta">${y} &middot; ${esc(t('repGenerated', {d:dstr, u:who}))}</div>`, gi = 0, ge = 0;
+  const section = (ty, [num, key, split, lines]) => {
+    let rows = '', sp = 0, pn = 0;
+    lines.forEach(([k, lbl], i) => {
+      const L = M[ty][k] || {pn:0, sp:0}; pn += L.pn; sp += L.sp;
+      rows += split ? td(esc(num + '.' + (i + 1) + ' ' + lbl), rp(L.pn), rp(L.sp)) : td(esc(num + '.' + (i + 1) + ' ' + lbl), rp(L.pn + L.sp));
+      Object.entries(det[ty + k] || {}).sort((a, b) => (b[1].pn + b[1].sp) - (a[1].pn + a[1].sp)).forEach(([c, v]) => { rows += split ? td(esc('- ' + c), rp(v.pn), rp(v.sp)) : td(esc('- ' + c), rp(v.pn + v.sp)); });
+    });
+    h += `<h2>${esc(num + ' ' + t(key))}</h2><table class="lh"><thead>${split ? th(t('lhColType'), t('lhPN'), t('lhSp')) : th(t('lhColType'), t('lhColTotal'))}</thead><tbody>${rows}</tbody><tfoot>${split ? td(esc(t('repTotal')), rp(pn), rp(sp)) : td(esc(t('repTotal')), rp(pn + sp))}</tfoot></table>`;
+    return pn + sp;
+  };
+  LH.income.forEach(s => { gi += section('income', s); }); LH.expense.forEach(s => { ge += section('expense', s); });
+  h += `<h2>${esc(t('lhSumTitle'))}</h2><div class="kpi"><div><small>${esc(t('lhTotIn'))}</small><b class="pos">${rp(gi)}</b></div><div><small>${esc(t('lhTotOut'))}</small><b>${rp(ge)}</b></div><div><small>${esc(t('netLbl'))}</small><b class="${gi - ge < 0 ? 'neg' : 'pos'}">${rp(gi - ge)}</b></div></div>`;
+  h += `<div class="note">${esc(t('lhNote'))}</div><div class="foot"><span>${esc(t('appName'))} ${esc(t('version'))} ${VERSION}</span><span>&copy; 2026 Faiq Aziz</span></div>`;
+  return h;
+}
+function openReportDoc(html, name){
+  $('#repDoc').innerHTML = html; $('#repDoc').dataset.name = name || '';
+  $('#repPdf').textContent = t('pdfBtn'); $('#repPrint').textContent = t('reportPrint'); $('#repClose').textContent = t('reportClose'); $('#repHelp').textContent = t('reportHelp');
+  $('#report').classList.add('on'); $('#report .rpage').scrollTop = 0;
+}
+$('#lhBtn').addEventListener('click', () => openReportDoc(buildLhkpn(), t('lhFile', {y:S.year})));
+$('#lhMapBtn').addEventListener('click', () => {
+  const opt = ty => lhLines(ty).map(l => l.label), byLabel = (ty, lbl) => (lhLines(ty).find(l => l.label === lbl) || {}).k;
+  const fields = [], keys = [];
+  S.cfg.incCats.forEach(c => { fields.push({k:'i' + keys.length, type:'select', label:t('income') + ': ' + c, value:(lhLines('income').find(l => l.k === lhKeyOf('income', c)) || {}).label, options:opt('income')}); keys.push(['income', c]); });
+  S.cfg.expCats.forEach(c => { fields.push({k:'i' + keys.length, type:'select', label:t('expense') + ': ' + c, value:(lhLines('expense').find(l => l.k === lhKeyOf('expense', c)) || {}).label, options:opt('expense')}); keys.push(['expense', c]); });
+  const own = [t('lhPN'), t('lhSp')];
+  S.cfg.banks.forEach(b => { fields.push({k:'i' + keys.length, type:'select', label:t('lhOwner') + ': ' + b, value:own[lhOwnerOf(b) === 'sp' ? 1 : 0], options:own}); keys.push(['bank', b]); });
+  openForm({title:t('lhMapTitle'), sub:t('lhMapHint'), fields, onSave: v => {
+    const map = {income:{}, expense:{}}, ow = {};
+    keys.forEach(([ty, c], i) => { const val = v['i' + i]; if (ty === 'bank') ow[c] = val === own[1] ? 'sp' : 'pn'; else map[ty][c] = byLabel(ty, val); });
+    Promise.resolve(store.saveCfg({lhkpnMap:map, lhkpnOwner:ow})).catch(er => toast(t('saveFail', {e:er.message}))); toast(t('budgetSaved'));
+  }});
+});
 
 $('#budgetBtn').addEventListener('click', () => {
   openForm({title:t('budgetTitle'), fields:S.cfg.expCats.map(c => ({k:c, type:'money', label:c, value:(S.cfg.budgets || {})[c] || 0})),
