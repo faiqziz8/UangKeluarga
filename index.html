@@ -228,6 +228,10 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
   thead{display:table-header-group}
   @page{size:A4;margin:14mm}
 }
+.cm-seg{display:flex;gap:6px;margin:10px 0}.cm-seg button{flex:1;padding:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:14px}.cm-seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.cm-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 4px;max-height:42vh;overflow-y:auto}
+.cm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left}.cm-row:last-child{border-bottom:0}.cm-row small{color:var(--muted);font-size:12px}
+.cm-dup{background:rgba(200,140,20,.12);border:1px solid rgba(200,140,20,.5);border-radius:12px;padding:10px;margin:8px 0;font-size:13px}.cm-dup button{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -321,7 +325,8 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
         <button id="repBtn" class="btn" style="margin-top:12px" data-i="reportBtn"></button></div>
 
       <h2 data-i="dataTitle"></h2>
-      <button id="budgetBtn" class="btn ghost" style="margin-top:0" data-i="budgetBtn"></button>
+      <button id="catBtn" class="btn ghost" style="margin-top:0" data-i="catBtn"></button>
+      <button id="budgetBtn" class="btn ghost" data-i="budgetBtn"></button>
 
       <div id="importBox">
         <h2 data-i="importTitle"></h2>
@@ -362,7 +367,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
 <div id="auth" class="overlay"><div class="box" id="authBox"></div></div>
 <div id="sheet" class="overlay"><div class="box" id="sheetBody"></div></div>
 <div id="stmt"><div class="sbar"><b id="stTitle"></b><button id="stClose"></button></div><div class="sbody" id="stBody"></div><div class="sfoot" id="stFoot"></div></div>
-<div id="report"><div class="rbar"><button id="repPrint"></button><button id="repClose" class="g"></button></div><div class="rhelp" id="repHelp"></div><div class="rpage"><div class="doc" id="repDoc"></div></div></div>
+<div id="report"><div class="rbar"><button id="repPdf"></button><button id="repPrint" class="g"></button><button id="repClose" class="g"></button></div><div class="rhelp" id="repHelp"></div><div class="rpage"><div class="doc" id="repDoc"></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -373,7 +378,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.8.1';
+const VERSION = '2.9.0';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock', mail:'uk_email', rem:'uk_remember', pinfail:'uk_pinfail'};
@@ -427,6 +432,7 @@ const L = {
     pinSet:'Atur PIN', pinChange:'Ubah PIN', pinOff:'Matikan PIN', pinTitle:'PIN 6 angka', pinSub:'Dipakai untuk membuka aplikasi di iPhone ini.', pinCur:'PIN saat ini', pinNew:'PIN baru (6 angka)', pinNew2:'Ulangi PIN baru',
     pinWrong:'PIN salah.', pinBad:'PIN harus 6 angka.', pinMismatch:'Kedua PIN tidak sama.', pinSaved:'PIN disimpan', pinOffDone:'PIN dimatikan', pinFail:'PIN tidak bisa disimpan di browser ini.',
     pinWait:'Terlalu banyak salah. Coba lagi dalam {s} detik.', lockDescPin:'Masukkan PIN untuk melihat data keuangan.', lockDescBoth:'Buka dengan Face ID, atau masukkan PIN kalau Face ID tidak bisa.', rememberMe:'Ingat email saya',
+    catBtn:'Kelola kategori', catTitle:'Kelola kategori', catAdd:'+ Tambah kategori', catNewTitle:'Kategori baru', catEditTitle:'Ubah kategori', catName:'Nama kategori', catKw:'Kata kunci (pisahkan dengan koma)', catKwHint:'Semua transaksi yang keterangannya mengandung kata kunci akan langsung pindah ke kategori ini. Transaksi berikutnya juga otomatis disarankan ke sini.', catMerge:'Gabungkan ke kategori lain', catKwCount:'{n} kata kunci', catDupTitle:'Kategori kembar: {list}', catDupBtn:'Gabungkan jadi 1 ({to})', catDupSure:'Ketuk sekali lagi untuk menggabungkan', catConfirm:'{n} transaksi akan dipindah ke "{c}". Ketuk Simpan lagi untuk melanjutkan.', catConfirmMerge:'{n} transaksi dari "{a}" akan dipindah ke "{c}", lalu "{a}" dihapus. Ketuk Simpan lagi untuk melanjutkan.', catExists:'Nama kategori sudah ada', catNoName:'Isi nama kategori', catDone:'Kategori disimpan, {n} transaksi dipindah', catWorking:'Memproses...', catClose:'Tutup', pdfBtn:'Simpan / bagikan PDF', pdfPage:'Halaman {i} dari {n}', pdfFail:'PDF gagal dibuat: {e}',
     cost:'Modal beli', nowVal:'Nilai sekarang (setelah pajak, perkiraan)', gain:'Kenaikan', sbnTitle:'Surat berharga negara (SBN)', rdTitle:'Reksadana',
     sbnRow:'Beli {d}, jatuh tempo {t}, kupon {k}', rdRow:'{b}, modal {m}, hasil {h}', rdPrinc:'Nilai investasi (modal)', editRd:'Ubah reksadana', value:'Nilai', returns:'Hasil pengelolaan', product:'Produk', tapEdit:'Ketuk untuk mengubah nilai.',
     account:'Akun', signOut:'Keluar', appearance:'Tampilan', language:'Bahasa', theme:'Tema', themeAuto:'Otomatis', themeLight:'Terang', themeDark:'Gelap',
@@ -445,7 +451,7 @@ const L = {
     pwChange:'Ganti kata sandi', pwTitle:'Ganti kata sandi', pwCur:'Kata sandi sekarang', pwNew:'Kata sandi baru (minimal 6 karakter)', pwNew2:'Ulangi kata sandi baru', pwShort:'Kata sandi baru minimal 6 karakter.', pwMismatch:'Kata sandi baru dan ulangannya tidak sama.', pwSame:'Kata sandi baru harus berbeda dari yang sekarang.', pwWrong:'Kata sandi sekarang salah.', pwMany:'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.', pwDone:'Kata sandi diganti.', pwDemo:'Mode demo: kata sandi tidak diubah.',
     forgot:'Lupa kata sandi?', forgotNeed:'Isi email dulu, lalu ketuk Lupa kata sandi.', forgotSent:'Tautan untuk mengatur ulang kata sandi sudah dikirim ke email itu. Cek juga folder spam.', forgotFail:'Gagal mengirim. Periksa email dan coba lagi.',
     reportTitle:'Laporan', reportDesc:'Buat laporan keuangan yang rapi untuk dicetak atau disimpan sebagai PDF. Tahun mengikuti pilihan tahun di Beranda.', reportPeriod:'Periode', reportTxs:'Daftar transaksi', reportTxYes:'Sertakan semua transaksi', reportTxNo:'Ringkasan saja',
-    reportBtn:'Buat laporan', reportPrint:'Cetak / simpan PDF', reportClose:'Tutup', reportHelp:'Di iPhone: ketuk Cetak / simpan PDF, lalu di layar cetak renggangkan dua jari pada pratinjau halaman, ketuk Bagikan, dan pilih Simpan ke Berkas.', reportPrintFail:'Cetak tidak bisa dibuka di sini. Coba buka aplikasi lewat Safari.',
+    reportBtn:'Buat laporan', reportPrint:'Cetak', reportClose:'Tutup', reportHelp:'Di iPhone: ketuk Simpan / bagikan PDF, lalu pilih Simpan ke Berkas atau kirim lewat WhatsApp. Tombol Cetak untuk komputer.', reportPrintFail:'Cetak tidak bisa dibuka di sini. Coba buka aplikasi lewat Safari.',
     repName:'Laporan Keuangan Keluarga', repPeriodCol:'Bulan', repYear:'Tahun {y}', repGenerated:'Dibuat {d} oleh {u}', repSummary:'Ringkasan', repOutCat:'Pengeluaran per kategori', repInCat:'Pemasukan per kategori', repByBank:'Per rekening', repMonthly:'Per bulan', repBudgetCol:'Anggaran', repRealCol:'Realisasi', repShare:'Porsi',
     repBalNow:'Saldo sekarang', repAssetPos:'Posisi aset saat ini', repCostCol:'Modal beli', repValCol:'Nilai', repGainCol:'Kenaikan', repTotal:'Total', repNoTx:'Tidak ada transaksi pada periode ini.', repTxTitle:'Daftar transaksi', repBuySell:'Pembelian dan penjualan aset',
     repColQty:'Jumlah', repColAmt:'Nominal', repKindBuy:'Beli', repKindSell:'Jual', repGoldDetail:'Rincian emas', repSbnDetail:'Rincian SBN', repRdDetail:'Rincian reksadana', repNote:'Nilai emas adalah perkiraan dari harga yang dimasukkan di aplikasi. Posisi aset dan saldo adalah kondisi saat laporan dibuat.', repNoRows:'Tidak ada data.', repMaturity:'Jatuh tempo', repCoupon:'Kupon', repBuyDate:'Tgl beli', repProduct:'Produk',
@@ -468,7 +474,8 @@ const L = {
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockFailPin:'Face ID gagal atau dibatalkan. Masukkan PIN di bawah.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.8.1: perbaikan pembaca e-statement PDF di Safari iPhone (error undefined is not a function).',
+    hist:['2.9.0: PDF laporan kini dibuat langsung dan dibagikan ke Berkas atau WhatsApp (tombol Cetak tidak berfungsi di iPhone). Kelola kategori pemasukan dan pengeluaran: tambah, ubah nama, kata kunci yang langsung memindahkan transaksi, gabung kategori, dan deteksi kategori kembar seperti Others.',
+          '2.8.1: perbaikan pembaca e-statement PDF di Safari iPhone (error undefined is not a function).',
           '2.8.0: impor e-statement PDF (Mandiri, BNI, BRI, BSI, termasuk yang berkata sandi) dengan daftar yang bisa dipilih masukkan atau hapus, pengeluaran atau pemasukan, dan kategori. Kunci PIN 6 angka sebagai cadangan Face ID. Pilihan Ingat email saya di halaman masuk.',
           '2.7.2: nilai lot Antam, UBS, dan Dinar dibulatkan ke bawah ke ribuan, sama seperti Sheet.',
           '2.7.1: pajak emas dihitung sekali di total seperti di Sheet, dan nilai reksadana kini ditambah hasil pengelolaan.',
@@ -518,6 +525,7 @@ const L = {
     pinSet:'Set PIN', pinChange:'Change PIN', pinOff:'Turn off PIN', pinTitle:'6-digit PIN', pinSub:'Used to open the app on this iPhone.', pinCur:'Current PIN', pinNew:'New PIN (6 digits)', pinNew2:'Repeat new PIN',
     pinWrong:'Wrong PIN.', pinBad:'The PIN must be 6 digits.', pinMismatch:'The two PINs do not match.', pinSaved:'PIN saved', pinOffDone:'PIN turned off', pinFail:'The PIN could not be saved in this browser.',
     pinWait:'Too many wrong tries. Try again in {s} seconds.', lockDescPin:'Enter your PIN to see your finances.', lockDescBoth:'Unlock with Face ID, or enter your PIN if Face ID does not work.', rememberMe:'Remember my email',
+    catBtn:'Manage categories', catTitle:'Manage categories', catAdd:'+ Add category', catNewTitle:'New category', catEditTitle:'Edit category', catName:'Category name', catKw:'Keywords (comma separated)', catKwHint:'Every transaction whose note contains a keyword moves to this category right away. New entries are suggested here too.', catMerge:'Merge into another category', catKwCount:'{n} keywords', catDupTitle:'Duplicate categories: {list}', catDupBtn:'Merge into 1 ({to})', catDupSure:'Tap once more to merge', catConfirm:'{n} transactions will move to "{c}". Tap Save again to continue.', catConfirmMerge:'{n} transactions from "{a}" will move to "{c}", then "{a}" is removed. Tap Save again to continue.', catExists:'That category name already exists', catNoName:'Enter a category name', catDone:'Category saved, {n} transactions moved', catWorking:'Working...', catClose:'Close', pdfBtn:'Save / share PDF', pdfPage:'Page {i} of {n}', pdfFail:'Could not create the PDF: {e}',
     cost:'Cost basis', nowVal:'Current value (after tax, estimate)', gain:'Gain', sbnTitle:'Government bonds (SBN)', rdTitle:'Mutual funds',
     sbnRow:'Bought {d}, matures {t}, coupon {k}', rdRow:'{b}, invested {m}, returns {h}', rdPrinc:'Amount invested', editRd:'Edit mutual fund', value:'Value', returns:'Returns', product:'Product', tapEdit:'Tap to edit the value.',
     account:'Account', signOut:'Sign out', appearance:'Appearance', language:'Language', theme:'Theme', themeAuto:'Automatic', themeLight:'Light', themeDark:'Dark',
@@ -536,7 +544,7 @@ const L = {
     pwChange:'Change password', pwTitle:'Change password', pwCur:'Current password', pwNew:'New password (at least 6 characters)', pwNew2:'Repeat new password', pwShort:'The new password needs at least 6 characters.', pwMismatch:'The new password and its repeat do not match.', pwSame:'The new password must differ from the current one.', pwWrong:'The current password is wrong.', pwMany:'Too many attempts. Wait a few minutes and try again.', pwDone:'Password changed.', pwDemo:'Demo mode: the password was not changed.',
     forgot:'Forgot password?', forgotNeed:'Enter your email first, then tap Forgot password.', forgotSent:'A link to reset your password was sent to that email. Check spam too.', forgotFail:'Could not send. Check the email and try again.',
     reportTitle:'Report', reportDesc:'Create a tidy financial report to print or save as PDF. The year follows the year selected on Home.', reportPeriod:'Period', reportTxs:'Transaction list', reportTxYes:'Include all transactions', reportTxNo:'Summary only',
-    reportBtn:'Create report', reportPrint:'Print / save PDF', reportClose:'Close', reportHelp:'On iPhone: tap Print / save PDF, then on the print screen pinch out on the page preview, tap Share, and choose Save to Files.', reportPrintFail:'Printing cannot open here. Try opening the app in Safari.',
+    reportBtn:'Create report', reportPrint:'Print', reportClose:'Close', reportHelp:'On iPhone: tap Save / share PDF, then choose Save to Files or send it via WhatsApp. The Print button is for computers.', reportPrintFail:'Printing cannot open here. Try opening the app in Safari.',
     repName:'Family Financial Report', repPeriodCol:'Month', repYear:'Year {y}', repGenerated:'Created {d} by {u}', repSummary:'Summary', repOutCat:'Expenses by category', repInCat:'Income by category', repByBank:'By account', repMonthly:'By month', repBudgetCol:'Budget', repRealCol:'Actual', repShare:'Share',
     repBalNow:'Current balance', repAssetPos:'Current asset position', repCostCol:'Purchase cost', repValCol:'Value', repGainCol:'Gain', repTotal:'Total', repNoTx:'No transactions in this period.', repTxTitle:'Transaction list', repBuySell:'Asset purchases and sales',
     repColQty:'Quantity', repColAmt:'Amount', repKindBuy:'Buy', repKindSell:'Sell', repGoldDetail:'Gold details', repSbnDetail:'SBN details', repRdDetail:'Mutual fund details', repNote:'Gold values are estimates from the prices entered in the app. Asset positions and balances are as of when the report is created.', repNoRows:'No data.', repMaturity:'Maturity', repCoupon:'Coupon', repBuyDate:'Bought', repProduct:'Product',
@@ -559,7 +567,8 @@ const L = {
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockFailPin:'Face ID failed or was cancelled. Enter your PIN below.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.8.1: fix for the e-statement PDF reader on iPhone Safari (undefined is not a function error).',
+    hist:['2.9.0: the report PDF is now built in the app and shared to Files or WhatsApp (Print does not work on iPhone). Manage income and expense categories: add, rename, keywords that instantly move transactions, merge, and duplicate detection such as Others.',
+          '2.8.1: fix for the e-statement PDF reader on iPhone Safari (undefined is not a function error).',
           '2.8.0: e-statement PDF import (Mandiri, BNI, BRI, BSI, including password-protected files) with a list to keep or delete, set expense or income, and pick the category. A 6-digit PIN lock as a Face ID backup. A Remember my email option on the sign-in page.',
           '2.7.2: Antam, UBS and Dinar lot values are rounded down to the thousand, same as the Sheet.',
           '2.7.1: gold tax is taken once on the total like the Sheet, and mutual fund value now includes the returns.',
@@ -678,6 +687,7 @@ const Demo = {
   async sell(inv, bank, amt){ this.d.inv = inv; this._bal([[bank, amt]]); this._pushMeta(); },
   async importAll(p, prog){ prog(p.txs.length, p.txs.length); },
   async importTx(list, prog){ prog(list.length, list.length); },
+  async recat(ty, fn, dry){ let n = 0; this.all.forEach(x => { if (x.type !== ty) return; const c = fn(x); if (c != null && c !== x.cat) { n++; if (!dry) x.cat = c; } }); if (!dry && n) this._pushAll(); return n; },
   async addMany(list, adjust){ const id = Date.now(); list.forEach((x, i) => this.all.push({...x, id:'n' + id + '-' + i})); if (adjust) this._bal(list.map(x => [x.bank, eff(x)])); this._pushAll(); },
   async signIn(){ startApp(this.user); show('home'); }, signOut(){ showAuth('login'); },
   async changePassword(){ return true; }, async sendReset(){ return true; }
@@ -743,13 +753,19 @@ const Fb = {
     this._bal(b, [[old.bank, -eff(old)]]);
     return b.commit();
   },
-  saveCfg(p){ const {setDoc, doc} = this.m; return setDoc(doc(this.db, 'meta', 'config'), p, {merge:true}); },
+  saveCfg(p){ const {setDoc, doc} = this.m; return setDoc(doc(this.db, 'meta', 'config'), p, {mergeFields:Object.keys(p)}); },
   saveInv(inv){ const {setDoc, doc} = this.m; return setDoc(doc(this.db, 'meta', 'invest'), inv); },
   sell(inv, bank, amt){
     const {writeBatch, doc} = this.m, b = writeBatch(this.db);
     b.set(doc(this.db, 'meta', 'invest'), inv);
     this._bal(b, [[bank, amt]]);
     return b.commit();
+  },
+  async recat(ty, fn, dry){
+    const {getDocs, collection, writeBatch, doc} = this.m, snap = await getDocs(collection(this.db, 'tx')), hits = [];
+    snap.forEach(d => { const x = d.data(); if (x.type !== ty) return; const c = fn(x); if (c != null && c !== x.cat) hits.push([d.id, c]); });
+    if (!dry) for (let i = 0; i < hits.length; i += 400) { const b = writeBatch(this.db); hits.slice(i, i + 400).forEach(([id, c]) => b.update(doc(this.db, 'tx', id), {cat:c})); await b.commit(); }
+    return hits.length;
   },
   async addMany(list, adjust){
     const {writeBatch, doc, collection} = this.m, jobs = [];
@@ -1334,11 +1350,249 @@ function buildReport(m, withTx){
 }
 $('#repBtn').addEventListener('click', () => {
   $('#repDoc').innerHTML = buildReport(Number($('#repMonth').value) || 0, $('#repTx').value === '1');
-  $('#repPrint').textContent = t('reportPrint'); $('#repClose').textContent = t('reportClose'); $('#repHelp').textContent = t('reportHelp');
+  $('#repPdf').textContent = t('pdfBtn'); $('#repPrint').textContent = t('reportPrint'); $('#repClose').textContent = t('reportClose'); $('#repHelp').textContent = t('reportHelp');
   $('#report').classList.add('on'); $('#report .rpage').scrollTop = 0;
 });
 $('#repClose').addEventListener('click', () => $('#report').classList.remove('on'));
 $('#repPrint').addEventListener('click', () => { try { window.print(); } catch (e) { toast(t('reportPrintFail')); } });
+
+
+/* =====================================================================
+   PDF laporan. Dibuat langsung di HP tanpa pustaka (font Helvetica bawaan PDF),
+   karena window.print() tidak berfungsi di aplikasi Home Screen iPhone.
+   ===================================================================== */
+const PDF_W = 595.28, PDF_H = 841.89, PDF_M = 40;
+const PDF_C = {ink:[0.07, 0.07, 0.07], green:[0.12, 0.36, 0.27], grey:[0.4, 0.4, 0.4], red:[0.7, 0.15, 0.12], pos:[0.12, 0.42, 0.23], line:[0.82, 0.82, 0.82], dark:[0.55, 0.55, 0.55], head:[0.93, 0.95, 0.93], box:[0.78, 0.84, 0.8]};
+const PDF_CP = {'\u20ac':0x80, '\u2026':0x85, '\u2018':0x91, '\u2019':0x92, '\u201c':0x93, '\u201d':0x94, '\u2022':0x95, '\u2013':0x96, '\u2014':0x97};
+const pdfCx = document.createElement('canvas').getContext('2d');
+function pdfW(s, size, bold){ pdfCx.font = (bold ? 'bold ' : '') + size + 'px Helvetica, Arial, "Liberation Sans", sans-serif'; return pdfCx.measureText(s).width; }
+function pdfHex(s){
+  let o = '';
+  for (const ch of String(s)) {
+    let c = PDF_CP[ch];
+    if (c === undefined) { c = ch.codePointAt(0); if (c === 160) c = 32; else if (c < 32 || (c > 126 && c < 160) || c > 255) c = 63; }
+    o += c.toString(16).padStart(2, '0');
+  }
+  return '<' + o + '>';
+}
+function pdfWrap(text, w, size, bold){
+  const out = [];
+  String(text).split('\n').forEach(par => {
+    let line = '';
+    par.split(/\s+/).filter(Boolean).forEach(word => {
+      const trial = line ? line + ' ' + word : word;
+      if (line && pdfW(trial, size, bold) > w) { out.push(line); line = ''; }
+      else if (line) { line = trial; return; }
+      if (pdfW(word, size, bold) > w) {
+        let seg = ''; for (const ch of word) { if (seg && pdfW(seg + ch, size, bold) > w) { out.push(seg); seg = ch; } else seg += ch; }
+        line = seg;
+      } else line = word;
+    });
+    out.push(line);
+  });
+  return out;
+}
+function PdfDoc(){ this.pages = []; this.np(); }
+PdfDoc.prototype.np = function(){ this.cur = []; this.pages.push(this.cur); this.y = PDF_M; };
+PdfDoc.prototype.lim = function(){ return PDF_H - PDF_M - 14; };
+PdfDoc.prototype.need = function(h){ if (this.y + h > this.lim()) this.np(); };
+PdfDoc.prototype.txt = function(x, top, s, size, bold, col, page){
+  (page || this.cur).push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${col.join(' ')} rg ${x.toFixed(2)} ${(PDF_H - top - size * 0.82).toFixed(2)} Td ${pdfHex(s)} Tj ET`);
+};
+PdfDoc.prototype.fill = function(x, top, w, h, col){ this.cur.push(`${col.join(' ')} rg ${x.toFixed(2)} ${(PDF_H - top - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); };
+PdfDoc.prototype.stroke = function(x, top, w, h, col){ this.cur.push(`${col.join(' ')} RG 0.6 w ${x.toFixed(2)} ${(PDF_H - top - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re S`); };
+PdfDoc.prototype.hline = function(x1, x2, top, col, lw){ this.cur.push(`${col.join(' ')} RG ${lw} w ${x1.toFixed(2)} ${(PDF_H - top).toFixed(2)} m ${x2.toFixed(2)} ${(PDF_H - top).toFixed(2)} l S`); };
+PdfDoc.prototype.bytes = function(footL){
+  const n = this.pages.length, objs = [];
+  objs.push('<< /Type /Catalog /Pages 2 0 R >>');
+  objs.push(`<< /Type /Pages /Kids [${this.pages.map((_, i) => (5 + i * 2) + ' 0 R').join(' ')}] /Count ${n} >>`);
+  objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  this.pages.forEach((p, i) => {
+    const foot = [], pg = t('pdfPage', {i:i + 1, n});
+    this.txt(PDF_M, PDF_H - 30, footL, 7.5, false, PDF_C.grey, foot);
+    this.txt(PDF_W - PDF_M - pdfW(pg, 7.5, false), PDF_H - 30, pg, 7.5, false, PDF_C.grey, foot);
+    const content = p.concat(foot).join('\n');
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PDF_W} ${PDF_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`);
+    objs.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  });
+  let out = '%PDF-1.4\n'; const off = [];
+  objs.forEach((o, k) => { off.push(out.length); out += `${k + 1} 0 obj\n${o}\nendobj\n`; });
+  const xr = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')
+    + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  return new TextEncoder().encode(out);
+};
+function pdfPara(d, text, size, col, lh){
+  pdfWrap(text, PDF_W - 2 * PDF_M, size, false).forEach(l => { d.need(lh); d.txt(PDF_M, d.y, l, size, false, col); d.y += lh; });
+}
+function pdfKpi(d, el){
+  const boxes = [...el.children], n = boxes.length, gap = 8, bw = (PDF_W - 2 * PDF_M - gap * (n - 1)) / n, h = 40;
+  d.need(h + 8);
+  boxes.forEach((b, i) => {
+    const x = PDF_M + i * (bw + gap), lab = b.querySelector('small'), val = b.querySelector('b');
+    d.stroke(x, d.y, bw, h, PDF_C.box);
+    d.txt(x + 7, d.y + 7, lab ? lab.textContent : '', 7.5, false, PDF_C.grey);
+    d.txt(x + 7, d.y + 20, val ? val.textContent : '', 11, true, val && val.classList.contains('neg') ? PDF_C.red : val && val.classList.contains('pos') ? PDF_C.pos : PDF_C.ink);
+  });
+  d.y += h + 8;
+}
+function pdfTable(d, tb){
+  const rowsOf = sec => [...tb.querySelectorAll(sec + ' > tr')].map(tr => [...tr.children].map(c => ({t:c.textContent.replace(/\s+/g, ' ').trim(), neg:!!c.querySelector('.neg'), pos:!!c.querySelector('.pos')})));
+  const head = rowsOf('thead'), body = rowsOf('tbody'), foot = rowsOf('tfoot'), first = head[0] || body[0] || foot[0]; if (!first) return;
+  const n = first.length, txt = tb.classList.contains('txt'), W = PDF_W - 2 * PDF_M, S1 = 8.5, pad = 4, lh = 10.5;
+  const left = i => i === 0 || (txt && i < 3), wrapCol = txt ? 1 : 0, nat = Array(n).fill(0);
+  head.concat(foot).forEach(r => r.forEach((c, i) => { nat[i] = Math.max(nat[i], pdfW(c.t, S1, true) + 2 * pad); }));
+  body.forEach(r => r.forEach((c, i) => { nat[i] = Math.max(nat[i], pdfW(c.t, S1, false) + 2 * pad); }));
+  let cw = nat.slice(); const total = cw.reduce((a, b) => a + b, 0);
+  if (total <= W) cw[wrapCol] += W - total;
+  else { cw[wrapCol] = Math.max(80, W - (total - cw[wrapCol])); const t2 = cw.reduce((a, b) => a + b, 0); if (t2 > W) cw = cw.map(x => x * W / t2); }
+  const drawRow = (cells, kind) => {
+    const bold = kind !== 'body', lines = cells.map((c, i) => pdfWrap(c.t, cw[i] - 2 * pad, S1, bold)), h = Math.max(...lines.map(l => l.length)) * lh + 6;
+    if (d.y + h > d.lim()) { d.np(); head.forEach(r => drawRow(r, 'head')); }
+    if (kind === 'head') d.fill(PDF_M, d.y, W, h, PDF_C.head);
+    let x = PDF_M;
+    cells.forEach((c, i) => {
+      const col = c.neg ? PDF_C.red : c.pos ? PDF_C.pos : PDF_C.ink;
+      lines[i].forEach((l, k) => { d.txt(left(i) ? x + pad : x + cw[i] - pad - pdfW(l, S1, bold), d.y + 3 + k * lh, l, S1, bold, col); });
+      x += cw[i];
+    });
+    d.hline(PDF_M, PDF_M + W, d.y + h, kind === 'foot' ? PDF_C.dark : PDF_C.line, kind === 'foot' ? 0.9 : 0.5);
+    d.y += h;
+  };
+  d.need(60);
+  head.forEach(r => drawRow(r, 'head')); body.forEach(r => drawRow(r, 'body')); foot.forEach(r => drawRow(r, 'foot'));
+  d.y += 6;
+}
+function reportPdfBytes(doc){
+  const d = new PdfDoc();
+  [...doc.children].forEach(el => {
+    const tag = el.tagName, c = String(el.className || '');
+    if (tag === 'H1') { d.need(34); d.txt(PDF_M, d.y, el.textContent, 19, true, PDF_C.green); d.y += 25; }
+    else if (/\bmeta\b/.test(c)) { pdfPara(d, el.textContent, 9.5, PDF_C.grey, 12); d.y += 4; }
+    else if (tag === 'H2') { d.need(70); d.y += 8; d.txt(PDF_M, d.y, el.textContent, 12, true, PDF_C.green); d.y += 16; d.hline(PDF_M, PDF_W - PDF_M, d.y, PDF_C.green, 1.2); d.y += 6; }
+    else if (/\bkpi\b/.test(c)) pdfKpi(d, el);
+    else if (tag === 'TABLE') pdfTable(d, el);
+    else if (/\bnote\b/.test(c)) { d.y += 2; pdfPara(d, el.textContent, 8.5, PDF_C.grey, 11); d.y += 4; }
+  });
+  return d.bytes(t('appName') + ' ' + t('version') + ' ' + VERSION + '  \u00b7  \u00a9 2026 Faiq Aziz');
+}
+$('#repPdf').addEventListener('click', async () => {
+  let bytes; try { bytes = reportPdfBytes($('#repDoc')); } catch (e) { console.error(e); toast(t('pdfFail', {e:e.message})); return; }
+  const meta = $('#repDoc .meta'), per = (meta ? meta.textContent.split('\u00b7')[0] : '').replace(/[^\p{L}\p{N} .-]/gu, '').trim();
+  const name = ('Laporan Uang Keluarga ' + per).trim() + '.pdf', file = new File([bytes], name, {type:'application/pdf'});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], title:name}); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(file), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+});
+
+/* =====================================================================
+   Kategori: tambah, ubah nama, kata kunci, gabung
+   ===================================================================== */
+const CAT_NONE = '\u2014';
+const catList = ty => (ty === 'income' ? S.cfg.incCats : S.cfg.expCats) || [];
+const catKwMap = ty => (S.cfg.catKw && S.cfg.catKw[ty]) || {};
+const catNorm = s => { const k = String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); return /^(other|others|lainnya|lainlain|lain)$/.test(k) ? 'other' : k.replace(/s$/, ''); };
+function catMatchWith(map, cats, text){
+  const low = String(text || '').toLowerCase(); let best = null, bl = 0;
+  Object.keys(map).forEach(c => { if (!cats.includes(c)) return; (map[c] || []).forEach(k => { if (k && k.length > bl && low.includes(k)) { best = c; bl = k.length; } }); });
+  return best;
+}
+const catMatch = (ty, text) => catMatchWith(catKwMap(ty), catList(ty), text);
+function catGroups(ty){
+  const all = catList(ty).slice(); S.tx.forEach(x => { if (x.type === ty && x.cat && !all.includes(x.cat)) all.push(x.cat); });
+  const g = {}; all.forEach(c => { (g[catNorm(c)] = g[catNorm(c)] || []).push(c); });
+  return Object.values(g).filter(a => a.length > 1);
+}
+const catCanon = g => g.find(c => /^others$/i.test(c.trim())) || g[0];
+function catSet(ty, o){
+  const key = ty === 'income' ? 'incCats' : 'expCats';
+  return Promise.resolve(store.saveCfg({[key]:o.cats, catKw:o.kw, budgets:o.budgets})).catch(er => toast(t('saveFail', {e:er.message})));
+}
+function catState(ty){
+  return {cats:catList(ty).slice(), kw:JSON.parse(JSON.stringify(S.cfg.catKw || {})), budgets:{...(S.cfg.budgets || {})}};
+}
+function catMgr(ty){
+  const body = $('#sheetBody'), cats = catList(ty), km = catKwMap(ty), groups = catGroups(ty);
+  let h = `<h3>${esc(t('catTitle'))}</h3><div class="cm-seg"><button data-t="expense" class="${ty === 'expense' ? 'on' : ''}">${esc(t('expense'))}</button><button data-t="income" class="${ty === 'income' ? 'on' : ''}">${esc(t('income'))}</button></div>`;
+  groups.forEach((g, i) => { h += `<div class="cm-dup"><span>${esc(t('catDupTitle', {list:g.join(' + ')}))}</span><button data-dup="${i}">${esc(t('catDupBtn', {to:catCanon(g)}))}</button></div>`; });
+  h += '<div class="cm-list">' + cats.map((c, i) => `<button class="cm-row" data-i="${i}"><span>${esc(c)}</span><small>${(km[c] || []).length ? esc(t('catKwCount', {n:(km[c] || []).length})) : ''}</small></button>`).join('') + '</div>'
+    + `<button class="btn" id="cmAdd">${esc(t('catAdd'))}</button><div class="err" id="cmErr"></div><button class="btn ghost" id="cmClose">${esc(t('catClose'))}</button>`;
+  body.innerHTML = h; $('#sheet').classList.add('on');
+  $('#cmClose').onclick = closeSheet;
+  $('#cmAdd').onclick = () => catEdit(ty, null);
+  body.querySelectorAll('.cm-seg button').forEach(b => { b.onclick = () => catMgr(b.dataset.t); });
+  body.querySelectorAll('.cm-row').forEach(b => { b.onclick = () => catEdit(ty, cats[Number(b.dataset.i)]); });
+  body.querySelectorAll('[data-dup]').forEach(b => {
+    let armed = false;
+    b.onclick = async () => {
+      const g = groups[Number(b.dataset.dup)], to = catCanon(g);
+      if (!armed) { armed = true; b.textContent = t('catDupSure'); return; }
+      b.disabled = true; $('#cmErr').textContent = t('catWorking');
+      try {
+        const st = catState(ty); let n = 0;
+        for (const from of g.filter(c => c !== to)) {
+          n += await store.recat(ty, x => x.cat === from ? to : null, false);
+          st.cats = st.cats.filter(c => c !== from);
+          st.kw[ty] = st.kw[ty] || {}; if (st.kw[ty][from]) { st.kw[ty][to] = [...new Set((st.kw[ty][to] || []).concat(st.kw[ty][from]))]; delete st.kw[ty][from]; }
+          if (st.budgets[from]) { st.budgets[to] = (st.budgets[to] || 0) + st.budgets[from]; delete st.budgets[from]; }
+        }
+        if (!st.cats.includes(to)) st.cats.push(to);
+        st.cats = [...new Set(st.cats)];
+        catSet(ty, st); toast(t('catDone', {n}));
+        setTimeout(() => catMgr(ty), 400);
+      } catch (e) { $('#cmErr').textContent = t('saveFail', {e:e.message}); b.disabled = false; }
+    };
+  });
+}
+function catEdit(ty, cur){
+  const cats = catList(ty), kwCur = cur ? (catKwMap(ty)[cur] || []) : [];
+  let armed = '';
+  openForm({
+    title:t(cur ? 'catEditTitle' : 'catNewTitle'), sub:t('catKwHint'),
+    fields:[{k:'name', type:'text', label:t('catName'), value:cur || ''}, {k:'kw', type:'text', label:t('catKw'), value:kwCur.join(', ')}]
+      .concat(cur ? [{k:'to', type:'select', label:t('catMerge'), value:CAT_NONE, options:[CAT_NONE].concat(cats.filter(c => c !== cur))}] : []),
+    onSave: async v => {
+      const name = v.name.replace(/\s+/g, ' ').trim(); if (!name) return t('catNoName');
+      const kws = [...new Set(v.kw.split(/[,;\n]/).map(s => s.trim().toLowerCase()).filter(Boolean))];
+      const merge = cur && v.to && v.to !== CAT_NONE ? v.to : '';
+      if (!merge && cats.some(c => c !== cur && c.toLowerCase() === name.toLowerCase())) return t('catExists');
+      const st = catState(ty); st.kw[ty] = st.kw[ty] || {}; const km = st.kw[ty]; let target = name;
+      if (merge) {
+        target = merge; st.cats = st.cats.filter(c => c !== cur);
+        km[merge] = [...new Set((km[merge] || []).concat(kws))]; delete km[cur];
+        if (st.budgets[cur]) { st.budgets[merge] = (st.budgets[merge] || 0) + st.budgets[cur]; delete st.budgets[cur]; }
+      } else if (cur) {
+        st.cats[st.cats.indexOf(cur)] = name;
+        if (name !== cur) { delete km[cur]; if (st.budgets[cur]) { st.budgets[name] = st.budgets[cur]; delete st.budgets[cur]; } }
+        if (kws.length) km[name] = kws; else delete km[name];
+      } else { st.cats.push(name); if (kws.length) km[name] = kws; }
+      const fn = x => (cur && x.cat === cur && target !== cur) ? target : (catMatchWith(km, st.cats, x.note) === target ? target : null);
+      let n = 0;
+      try {
+        $('#fErr').textContent = t('catWorking');
+        n = await store.recat(ty, fn, true);
+        const sig = JSON.stringify([name, kws, merge]);
+        if (n > 0 && (merge || !cur || JSON.stringify(kws) !== JSON.stringify(kwCur)) && armed !== sig) { armed = sig; return t(merge ? 'catConfirmMerge' : 'catConfirm', {n, c:target, a:cur}); }
+        if (n > 0) await store.recat(ty, fn, false);
+      } catch (e) { return t('saveFail', {e:e.message}); }
+      catSet(ty, st); toast(t('catDone', {n}));
+      setTimeout(() => catMgr(ty), 350);
+    }
+  });
+}
+$('#catBtn').addEventListener('click', () => catMgr('expense'));
+// saran kategori dari kata kunci saat mengetik keterangan di layar Catat
+let catTouched = false;
+$('#cat').addEventListener('change', () => { catTouched = true; });
+$('#note').addEventListener('input', e => {
+  if (catTouched) return; const m = catMatch(S.addType, e.target.value);
+  if (m && $('#cat').value !== m) $('#cat').value = m;
+});
+$$('#addType button').forEach(b => b.addEventListener('click', () => { catTouched = false; }));
+$('#save').addEventListener('click', () => { catTouched = false; });
 
 $('#budgetBtn').addEventListener('click', () => {
   openForm({title:t('budgetTitle'), fields:S.cfg.expCats.map(c => ({k:c, type:'money', label:c, value:(S.cfg.budgets || {})[c] || 0})),
@@ -1483,7 +1737,7 @@ function listenData(txOnly){
   if (unMeta) unMeta();
   unMeta = store.listenMeta(m => {
     const c = m.cfg || {};
-    S.cfg = {banks:[], expCats:[], incCats:[], budgets:{}, freedomLimit:0, goldPrice:{Antam:0, UBS:0, Dinar:0}, importedAt:0, ...c};
+    S.cfg = {banks:[], expCats:[], incCats:[], budgets:{}, catKw:{}, freedomLimit:0, goldPrice:{Antam:0, UBS:0, Dinar:0}, importedAt:0, ...c};
     S.bal = m.bal || {}; S.inv = {gold:[], sbn:[], rd:[], sales:[], cagr:{}, ...(m.inv || {})};
     fillSelectors(); renderAll();
   });
@@ -1879,6 +2133,7 @@ function stLearnMap(){
 }
 function stGuessCat(r, type, learn){
   const cats = type === 'income' ? S.cfg.incCats : S.cfg.expCats, dk = stKey(r.desc);
+  const km = catMatch(type, r.desc); if (km) return km;
   let best = null; learn.forEach(l => { if (l.type === type && cats.includes(l.cat) && dk.includes(l.k) && (!best || l.k.length > best.k.length)) best = l; });
   if (best) return best.cat;
   for (const [rd, rc] of ST_RULES[type]) { if (rd.test(r.desc)) { const c = cats.find(x => rc.test(x)); if (c) return c; } }
