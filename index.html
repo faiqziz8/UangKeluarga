@@ -331,6 +331,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
       <h2 data-i="dataTitle"></h2>
       <button id="lhBtn" class="btn" style="margin-top:0" data-i="lhBtn"></button>
       <button id="lhMapBtn" class="btn ghost" data-i="lhMapBtn"></button>
+      <button id="balBtn" class="btn ghost" data-i="balBtn"></button>
       <button id="catBtn" class="btn ghost" data-i="catBtn"></button>
       <button id="budgetBtn" class="btn ghost" data-i="budgetBtn"></button>
 
@@ -384,7 +385,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-si
    ===================================================================== */
 const FIREBASE_CONFIG = null;
 const FB_VER = '11.0.2';
-const VERSION = '2.10.5';
+const VERSION = '2.10.8';
 const FORCE_DEMO = false;
 
 const K = {lang:'uk_lang', theme:'uk_theme', demo:'uk_demo', fb:'uk_fbcfg', imp:'uk_imp', lock:'uk_lock', mail:'uk_email', rem:'uk_remember', pinfail:'uk_pinfail'};
@@ -440,7 +441,7 @@ const L = {
     pinWait:'Terlalu banyak salah. Coba lagi dalam {s} detik.', lockDescPin:'Masukkan PIN untuk melihat data keuangan.', lockDescBoth:'Buka dengan Face ID, atau masukkan PIN kalau Face ID tidak bisa.', rememberMe:'Ingat email saya',
     catBtn:'Kelola kategori', catTitle:'Kelola kategori', catAdd:'+ Tambah kategori', catNewTitle:'Kategori baru', catEditTitle:'Ubah kategori', catName:'Nama kategori', catKw:'Kata kunci (pisahkan dengan koma)', catKwHint:'Semua transaksi yang keterangannya mengandung kata kunci akan langsung pindah ke kategori ini. Transaksi berikutnya juga otomatis disarankan ke sini.', catMerge:'Gabungkan ke kategori lain', catKwCount:'{n} kata kunci', catDupTitle:'Kategori kembar: {list}', catDupBtn:'Gabungkan jadi 1 ({to})', catDupSure:'Ketuk sekali lagi untuk menggabungkan', catConfirm:'{n} transaksi akan dipindah ke "{c}". Ketuk Simpan lagi untuk melanjutkan.', catConfirmMerge:'{n} transaksi dari "{a}" akan dipindah ke "{c}", lalu "{a}" dihapus. Ketuk Simpan lagi untuk melanjutkan.', catExists:'Nama kategori sudah ada', catNoName:'Isi nama kategori', catDone:'Kategori disimpan, {n} transaksi dipindah', catWorking:'Memproses...', catClose:'Tutup', pdfBtn:'Simpan / bagikan PDF', pdfPage:'Halaman {i} dari {n}', pdfFail:'PDF gagal dibuat: {e}',
     rdStart:'Tanggal mulai investasi (untuk CAGR, opsional)',
-    buyCut:'Potong saldo rekening?', buyCutYes:'Ya, potong saldo (pembelian baru)', buyCutNo:'Tidak, hanya catat aset (data lama)', boughtNoCut:'Aset dicatat, saldo rekening tidak berubah', kbDone:'Selesai', editSbn:'Ubah SBN', sbnEditHint:'Menghapus atau mengubah baris ini tidak mengubah saldo rekening.', rdLots:'Rincian pembelian (opsional)', rdLotsHint:'Kalau satu baris terdiri dari beberapa kali beli, isi tanggal dan jumlah tiap pembelian agar CAGR akurat. Jumlah semua rincian harus sama dengan nilai investasi.', rdLotAdd:'+ Tambah pembelian', rdLotSum:'Total rincian {a} dari nilai investasi {b}', rdLotBad:'Isi tanggal dan jumlah di setiap baris rincian.', rdLotMismatch:'Total rincian harus sama dengan nilai investasi.',
+    invDelTitle:'Pembelian investasi', invDelHint:'{l}, {a}, {d}.', invDelCut:'Jika dihapus, aset ini ikut dihapus dan saldo {b} dikembalikan.', invDelNoCut:'Jika dihapus, aset ini ikut dihapus. Saldo rekening tidak berubah karena dulu tidak dipotong.', invDelNoAsset:'Catatan dihapus, tetapi asetnya tidak ditemukan. Cek di tab Aset.', invBuy:'Beli', invSell:'Jual', invNoCut:'saldo tidak dipotong', invInfo:'Penjualan investasi tidak bisa dihapus dari sini.', balBtn:'Koreksi saldo rekening', balTitle:'Koreksi saldo rekening', balHint:'Isi saldo yang benar untuk tiap rekening. Hanya rekening yang angkanya diubah yang disesuaikan, tanpa mencatat transaksi.', balSaved:'Saldo disesuaikan ({n} rekening)', buyCut:'Potong saldo rekening?', buyCutYes:'Ya, potong saldo (pembelian baru)', buyCutNo:'Tidak, hanya catat aset (data lama)', boughtNoCut:'Aset dicatat, saldo rekening tidak berubah', kbDone:'Selesai', editSbn:'Ubah SBN', sbnEditHint:'Menghapus atau mengubah baris ini tidak mengubah saldo rekening.', rdLots:'Rincian pembelian (opsional)', rdLotsHint:'Kalau satu baris terdiri dari beberapa kali beli, isi tanggal dan jumlah tiap pembelian agar CAGR akurat. Jumlah semua rincian harus sama dengan nilai investasi.', rdLotAdd:'+ Tambah pembelian', rdLotSum:'Total rincian {a} dari nilai investasi {b}', rdLotBad:'Isi tanggal dan jumlah di setiap baris rincian.', rdLotMismatch:'Total rincian harus sama dengan nilai investasi.',
     hTitle:'Kesehatan keuangan', hVerdictGood:'Keuangan sehat', hVerdictOk:'Cukup sehat', hVerdictBad:'Perlu perhatian', hScoreDesc:'Skor {s} dari 100, dihitung dari indikator di bawah dan patokan umum perencana keuangan.', hColInd:'Indikator', hColVal:'Nilai', hColRef:'Patokan', hColStat:'Status', hStatGood:'Sehat', hStatOk:'Cukup', hStatBad:'Waspada', hSaving:'Rasio tabung (selisih / pemasukan)', hEmergency:'Dana darurat (saldo rekening / pengeluaran bulanan)', hBudget:'Pengeluaran terhadap anggaran', hInvest:'Porsi investasi dari total aset', hMonthsPos:'Bulan dengan arus kas positif', hMonths:'{n} bulan', hMonthsU:'bulan', hAdvTitle:'Saran:', hAdvSaving:'Naikkan rasio tabung dengan menekan pengeluaran terbesar atau menambah pemasukan.', hAdvEmergency:'Bangun dana darurat hingga 6 kali pengeluaran bulanan.', hAdvBudget:'Pengeluaran melebihi anggaran, tinjau kategori yang paling boros.', hAdvInvest:'Naikkan porsi investasi secara bertahap.', hAdvMonths:'Beberapa bulan pengeluaran melebihi pemasukan, cari pemicunya.', hNote:'Penilaian ini hanya patokan umum dari catatan aplikasi, bukan nasihat keuangan profesional.',
     chMonthly:'Pemasukan dan pengeluaran per bulan', chCats:'Pengeluaran terbesar per kategori', chAssets:'Komposisi aset', chOthers:'Lainnya',
     lhBtn:'Rekap LHKPN (tahun terpilih)', lhMapBtn:'Atur pemetaan LHKPN', lhTitle:'Rekap Penerimaan dan Pengeluaran Kas untuk LHKPN {y}', lhFile:'Rekap LHKPN {y}', lhH51:'Penerimaan dari Pekerjaan', lhH52:'Penerimaan dari Usaha dan Kekayaan', lhH53:'Penerimaan Lainnya', lhH61:'Pengeluaran Rutin', lhH62:'Pengeluaran Harta', lhH63:'Pengeluaran Lainnya', lhColType:'Jenis', lhColTotal:'Total', lhPN:'Penyelenggara Negara', lhSp:'Pasangan', lhOwner:'Pemilik rekening', lhSumTitle:'Ringkasan', lhTotIn:'Total penerimaan kas', lhTotOut:'Total pengeluaran kas', lhNote:'Angka berasal dari catatan di aplikasi untuk tahun yang dipilih di Beranda. Pembelian emas, SBN, dan reksadana masuk ke Pembelian/Perolehan Harta Baru, penjualannya ke Penjualan atau Pelepasan Harta. Penerimaan Pekerjaan dipisah Penyelenggara Negara dan Pasangan menurut pemilik rekening. Periksa kembali sebelum mengisi e-LHKPN.', lhMapTitle:'Pemetaan LHKPN', lhMapHint:'Pilih butir LHKPN untuk tiap kategori, dan siapa pemilik tiap rekening (untuk memisah penerimaan pekerjaan).',
@@ -485,7 +486,10 @@ const L = {
     lockOn:'Aktifkan kunci Face ID', lockOff:'Matikan kunci Face ID', lockStateOn:'Aktif di iPhone ini', lockStateOff:'Tidak aktif', lockEnabled:'Kunci Face ID aktif', lockDisabled:'Kunci Face ID dimatikan',
     lockTitle:'Aplikasi terkunci', lockDesc:'Buka dengan Face ID untuk melihat data keuangan.', lockUnlock:'Buka dengan Face ID', lockSignOut:'Keluar dan masuk dengan kata sandi',
     lockFail:'Face ID gagal atau dibatalkan. Coba lagi.', lockFailPin:'Face ID gagal atau dibatalkan. Masukkan PIN di bawah.', lockUnsupported:'Perangkat atau browser ini tidak mendukung Face ID untuk aplikasi web.', lockDemo:'Face ID tidak bisa dicoba di halaman contoh. Fitur ini aktif di aplikasi yang dipasang di iPhone.',
-    hist:['2.10.5: menu Beli emas, SBN, dan reksadana punya pilihan potong saldo rekening (pilih Tidak untuk mencatat aset lama).',
+    hist:['2.10.8: pembelian investasi bisa dihapus dari daftar Transaksi (aset ikut dihapus dan saldo dikembalikan bila dulu dipotong).',
+          '2.10.7: pembelian dan penjualan emas, SBN, dan reksadana tampil di daftar Transaksi (tidak dihitung sebagai pemasukan atau pengeluaran).',
+          '2.10.6: Pengaturan punya Koreksi saldo rekening untuk membetulkan saldo tanpa mencatat transaksi.',
+          '2.10.5: menu Beli emas, SBN, dan reksadana punya pilihan potong saldo rekening (pilih Tidak untuk mencatat aset lama).',
           '2.10.4: bank SBN bisa diisi atau diubah (ketuk baris SBN).',
           '2.10.3: desimal hingga 4 angka di belakang koma, dan tombol 000, 00, koma di atas keyboard untuk kolom uang.',
           '2.10.2: kolom uang kini menerima koma desimal (misalnya nilai SBN dan reksadana).',
@@ -546,7 +550,7 @@ const L = {
     pinWait:'Too many wrong tries. Try again in {s} seconds.', lockDescPin:'Enter your PIN to see your finances.', lockDescBoth:'Unlock with Face ID, or enter your PIN if Face ID does not work.', rememberMe:'Remember my email',
     catBtn:'Manage categories', catTitle:'Manage categories', catAdd:'+ Add category', catNewTitle:'New category', catEditTitle:'Edit category', catName:'Category name', catKw:'Keywords (comma separated)', catKwHint:'Every transaction whose note contains a keyword moves to this category right away. New entries are suggested here too.', catMerge:'Merge into another category', catKwCount:'{n} keywords', catDupTitle:'Duplicate categories: {list}', catDupBtn:'Merge into 1 ({to})', catDupSure:'Tap once more to merge', catConfirm:'{n} transactions will move to "{c}". Tap Save again to continue.', catConfirmMerge:'{n} transactions from "{a}" will move to "{c}", then "{a}" is removed. Tap Save again to continue.', catExists:'That category name already exists', catNoName:'Enter a category name', catDone:'Category saved, {n} transactions moved', catWorking:'Working...', catClose:'Close', pdfBtn:'Save / share PDF', pdfPage:'Page {i} of {n}', pdfFail:'Could not create the PDF: {e}',
     rdStart:'Investment start date (for CAGR, optional)',
-    buyCut:'Deduct from account balance?', buyCutYes:'Yes, deduct (new purchase)', buyCutNo:'No, only record the asset (old holding)', boughtNoCut:'Asset recorded, account balance unchanged', kbDone:'Done', editSbn:'Edit SBN', sbnEditHint:'Deleting or editing this line does not change account balances.', rdLots:'Purchase breakdown (optional)', rdLotsHint:'If one line was bought in several purchases, enter each date and amount for an accurate CAGR. The breakdown must add up to the amount invested.', rdLotAdd:'+ Add purchase', rdLotSum:'Breakdown total {a} of amount invested {b}', rdLotBad:'Fill in a date and an amount on every breakdown line.', rdLotMismatch:'The breakdown must add up to the amount invested.',
+    invDelTitle:'Investment purchase', invDelHint:'{l}, {a}, {d}.', invDelCut:'If deleted, this asset is removed too and the {b} balance is restored.', invDelNoCut:'If deleted, this asset is removed too. The account balance is unchanged because it was never deducted.', invDelNoAsset:'Record deleted, but the asset was not found. Check the Assets tab.', invBuy:'Buy', invSell:'Sell', invNoCut:'balance not deducted', invInfo:'Investment sales cannot be deleted from here.', balBtn:'Correct account balances', balTitle:'Correct account balances', balHint:'Enter the correct balance for each account. Only accounts you change are adjusted, without recording a transaction.', balSaved:'Balances adjusted ({n} accounts)', buyCut:'Deduct from account balance?', buyCutYes:'Yes, deduct (new purchase)', buyCutNo:'No, only record the asset (old holding)', boughtNoCut:'Asset recorded, account balance unchanged', kbDone:'Done', editSbn:'Edit SBN', sbnEditHint:'Deleting or editing this line does not change account balances.', rdLots:'Purchase breakdown (optional)', rdLotsHint:'If one line was bought in several purchases, enter each date and amount for an accurate CAGR. The breakdown must add up to the amount invested.', rdLotAdd:'+ Add purchase', rdLotSum:'Breakdown total {a} of amount invested {b}', rdLotBad:'Fill in a date and an amount on every breakdown line.', rdLotMismatch:'The breakdown must add up to the amount invested.',
     hTitle:'Financial health', hVerdictGood:'Financially healthy', hVerdictOk:'Fairly healthy', hVerdictBad:'Needs attention', hScoreDesc:'Score {s} of 100, based on the indicators below and common financial-planning benchmarks.', hColInd:'Indicator', hColVal:'Value', hColRef:'Benchmark', hColStat:'Status', hStatGood:'Healthy', hStatOk:'Fair', hStatBad:'Watch out', hSaving:'Savings rate (net / income)', hEmergency:'Emergency fund (account balances / monthly spending)', hBudget:'Spending vs budget', hInvest:'Investments as share of total assets', hMonthsPos:'Months with positive cash flow', hMonths:'{n} months', hMonthsU:'months', hAdvTitle:'Tips:', hAdvSaving:'Raise the savings rate by cutting the biggest expenses or adding income.', hAdvEmergency:'Build an emergency fund of 6 months of spending.', hAdvBudget:'Spending is over budget, review the costliest categories.', hAdvInvest:'Raise the investment share gradually.', hAdvMonths:'Some months spent more than earned, find the cause.', hNote:'This assessment is only a general benchmark from the app records, not professional financial advice.',
     chMonthly:'Income and expenses per month', chCats:'Top expenses by category', chAssets:'Asset composition', chOthers:'Others',
     lhBtn:'LHKPN summary (selected year)', lhMapBtn:'Set LHKPN mapping', lhTitle:'Cash Receipts and Expenditures Summary for LHKPN {y}', lhFile:'LHKPN summary {y}', lhH51:'Income from Employment', lhH52:'Income from Business and Assets', lhH53:'Other Receipts', lhH61:'Routine Expenses', lhH62:'Asset Expenses', lhH63:'Other Expenses', lhColType:'Type', lhColTotal:'Total', lhPN:'State Official', lhSp:'Spouse', lhOwner:'Account owner', lhSumTitle:'Summary', lhTotIn:'Total cash receipts', lhTotOut:'Total cash expenses', lhNote:'Figures come from the records in the app for the year selected on Home. Purchases of gold, SBN and mutual funds go to Acquisition of New Assets, and their sales to Sale or Disposal of Assets. Employment income is split between State Official and Spouse by account owner. Double-check before filling in e-LHKPN.', lhMapTitle:'LHKPN mapping', lhMapHint:'Pick the LHKPN line for each category, and who owns each account (to split employment income).',
@@ -591,7 +595,10 @@ const L = {
     lockOn:'Turn on Face ID lock', lockOff:'Turn off Face ID lock', lockStateOn:'On for this iPhone', lockStateOff:'Off', lockEnabled:'Face ID lock is on', lockDisabled:'Face ID lock turned off',
     lockTitle:'App locked', lockDesc:'Unlock with Face ID to see your finances.', lockUnlock:'Unlock with Face ID', lockSignOut:'Sign out and use password',
     lockFail:'Face ID failed or was cancelled. Try again.', lockFailPin:'Face ID failed or was cancelled. Enter your PIN below.', lockUnsupported:'This device or browser does not support Face ID for web apps.', lockDemo:'Face ID cannot be tried on the sample page. It works in the app installed on an iPhone.',
-    hist:['2.10.5: the Buy menus for gold, SBN and mutual funds have an option to deduct the account balance (choose No to record an old holding).',
+    hist:['2.10.8: investment purchases can be deleted from the Transactions list (the asset is removed and the balance restored if it was deducted).',
+          '2.10.7: purchases and sales of gold, SBN and mutual funds show in the Transactions list (not counted as income or expense).',
+          '2.10.6: Settings has Correct account balances to fix a balance without recording a transaction.',
+          '2.10.5: the Buy menus for gold, SBN and mutual funds have an option to deduct the account balance (choose No to record an old holding).',
           '2.10.4: the SBN bank can be set or changed (tap the SBN row).',
           '2.10.3: up to 4 decimals, and 000, 00 and decimal buttons above the keyboard for money fields.',
           '2.10.2: money fields now accept a decimal comma (e.g. SBN and mutual fund values).',
@@ -1103,10 +1110,43 @@ function filteredTx(){
     && (!q || (x.note || '').toLowerCase().includes(q) || (x.cat || '').toLowerCase().includes(q)))
     .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.ts || 0) - (a.ts || 0));
 }
+function invRows(){
+  const F = S.F, q = F.q.trim().toLowerCase(); if (F.type !== 'all') return [];
+  const mk = (arr, kind) => (arr || []).map((b, i) => ({b, i})).filter(({b}) => String(b.date || '').slice(0, 4) === String(S.year)).map(({b, i}) => ({id:'inv-' + kind + i, bi:i, inv:kind, date:b.date, month:Number(String(b.date).slice(5, 7)), bank:b.bank || '', by:b.by || '',
+    cat:t(kind === 'buy' ? 'invBuy' : 'invSell') + ' ' + (b.label || ''), note:[b.qty, b.nocut ? t('invNoCut') : ''].filter(Boolean).join(', '), amt:kind === 'buy' ? b.cost : b.proceeds, ts:0}));
+  return mk(S.inv.buys, 'buy').concat(mk(S.inv.sales, 'sell')).filter(x => (!F.month || x.month === F.month) && (!F.bank || x.bank === F.bank) && (!q || (x.note || '').toLowerCase().includes(q) || (x.cat || '').toLowerCase().includes(q)));
+}
+function invBuyEdit(bi){
+  const b = (S.inv.buys || [])[bi]; if (!b) return;
+  openForm({
+    title:t('invDelTitle'), sub:t('invDelHint', {l:b.label, a:rp(b.cost), d:b.date}) + ' ' + t(b.nocut ? 'invDelNoCut' : 'invDelCut', {b:b.bank}),
+    fields:[], onSave: () => {},
+    onDelete: () => {
+      const inv = JSON.parse(JSON.stringify(S.inv)), cost = Number(b.cost) || 0, ld = fmtLotDate(b.date); let found = false;
+      if (b.kind === 'sbn') {
+        const seri = String(b.label).replace(/^SBN\s+/, ''), i = (inv.sbn || []).findIndex(x => x.seri === seri && Math.round(x.nilai) === Math.round(cost) && x.tanggal === ld);
+        if (i >= 0) { inv.sbn.splice(i, 1); found = true; }
+      } else if (b.kind === 'gold') {
+        const i = (inv.gold || []).findIndex(x => x.tgl === ld && Math.round(x.beli) === Math.round(cost) && String(b.label).endsWith(x.src));
+        if (i >= 0) { inv.gold.splice(i, 1); found = true; }
+      } else {
+        const it = (inv.rd || []).find(x => String(b.label).endsWith(' ' + x.produk));
+        if (it) {
+          it.nilai = Math.max(0, (Number(it.nilai) || 0) - cost); found = true;
+          if (it.lots) { const k = it.lots.findIndex(l => l.tgl === b.date && Math.round(l.nilai) === Math.round(cost)); if (k >= 0) it.lots.splice(k, 1); if (!it.lots.length) delete it.lots; }
+          if (it.nilai <= 0) inv.rd.splice(inv.rd.indexOf(it), 1);
+        }
+      }
+      inv.buys.splice(bi, 1);
+      Promise.resolve(store.sell(inv, b.bank, b.nocut ? 0 : cost)).catch(er => toast(t('saveFail', {e:er.message})));
+      toast(t(found ? 'deleted' : 'invDelNoAsset'));
+    }
+  });
+}
 function renderTx(){
   $$('#fType button').forEach(b => b.classList.toggle('on', b.dataset.v === S.F.type));
-  const all = filteredTx(), shown = all.slice(0, S.F.limit);
-  const inc = sum(all.filter(x => x.type === 'income'), x => x.amt), exp = sum(all.filter(x => x.type === 'expense'), x => x.amt);
+  const real = filteredTx(), all = real.concat(invRows()).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.ts || 0) - (a.ts || 0)), shown = all.slice(0, S.F.limit);
+  const inc = sum(real.filter(x => x.type === 'income'), x => x.amt), exp = sum(real.filter(x => x.type === 'expense'), x => x.amt);
   $('#tSum').innerHTML = `<span>${esc(t('count', {n:all.length}))}</span><span class="num">${inc ? '<span class="pos">+' + rpC(inc) + '</span> ' : ''}${exp ? '-' + rpC(exp) : ''}</span>`;
   let h = '', last = '';
   shown.forEach(x => {
@@ -1115,13 +1155,13 @@ function renderTx(){
       h += `<div class="day">${esc(new Date(yy, mm - 1, dd).toLocaleDateString(loc(), {weekday:'short', day:'numeric', month:'short', year: (S.F.month ? undefined : '2-digit')}))}</div>`;
     }
     const n = [x.note, x.bank, x.by ? t('byWho', {n:x.by}) : ''].filter(Boolean).join(', ');
-    h += `<div class="tx" data-id="${esc(x.id)}"><div class="l"><div class="c">${esc(x.cat)}</div><div class="n">${esc(n)}</div></div>
+    h += `<div class="tx" data-id="${esc(x.id)}"${x.inv ? ` data-inv="${x.inv}" data-bi="${x.bi}" style="opacity:.85"` : ''}><div class="l"><div class="c">${esc(x.cat)}</div><div class="n">${esc(n)}</div></div>
       <div class="r num ${x.type === 'income' ? 'pos' : ''}">${x.type === 'income' ? '+' : ''}${rp(x.amt)}</div></div>`;
   });
   $('#txList').innerHTML = h || `<div class="empty">${esc(t('emptyTx'))}</div>`;
   $('#moreBtn').hidden = all.length <= shown.length;
 }
-$('#txList').addEventListener('click', e => { const r = e.target.closest('.tx'); if (r) editTx(r.dataset.id); });
+$('#txList').addEventListener('click', e => { const r = e.target.closest('.tx'); if (!r) return; if (r.dataset.inv === 'buy') { invBuyEdit(Number(r.dataset.bi)); return; } if (r.dataset.inv) { toast(t('invInfo')); return; } editTx(r.dataset.id); });
 
 /* ---------- form modal ---------- */
 function fieldHtml(f){
@@ -1353,7 +1393,7 @@ function buyForm(kind){
         qtxt = rp(v.qty); cost = Math.round(v.qty);
       }
       const cut = v.cut === t('buyCutYes');
-      if (cut) copy.buys = [{kind, date:v.date, label, qty:qtxt, cost, bank:v.bank, by:S.user ? S.user.name : ''}].concat(copy.buys || []);
+      copy.buys = [{kind, date:v.date, label, qty:qtxt, cost, bank:v.bank, by:S.user ? S.user.name : '', ...(cut ? {} : {nocut:true})}].concat(copy.buys || []);
       Promise.resolve(store.sell(copy, v.bank, cut ? -cost : 0)).catch(er => toast(t('saveFail', {e:er.message})));
       toast(cut ? t('bought', {a:rp(cost)}) : t('boughtNoCut'));
     }
@@ -1713,6 +1753,18 @@ function catEdit(ty, cur){
   });
 }
 $('#catBtn').addEventListener('click', () => catMgr('expense'));
+$('#balBtn').addEventListener('click', () => {
+  const banks = S.cfg.banks.slice();
+  openForm({
+    title:t('balTitle'), sub:t('balHint'),
+    fields:banks.map((b, i) => ({k:'b' + i, type:'money', label:b, value:Math.round((S.bal || {})[b] || 0)})),
+    onSave: v => {
+      let n = 0;
+      banks.forEach((b, i) => { const d = Math.round(v['b' + i]) - Math.round((S.bal || {})[b] || 0); if (d) { n++; Promise.resolve(store.sell(S.inv, b, d)).catch(er => toast(t('saveFail', {e:er.message}))); } });
+      toast(t('balSaved', {n}));
+    }
+  });
+});
 // saran kategori dari kata kunci saat mengetik keterangan di layar Catat
 let catTouched = false;
 $('#cat').addEventListener('change', () => { catTouched = true; });
@@ -1861,7 +1913,7 @@ function buildLhkpn(){
   const add = (ty, key, own, cat, amt) => { const L = (M[ty][key] = M[ty][key] || {pn:0, sp:0}); L[own] += amt; const dk = ty + key; det[dk] = det[dk] || {}; const E = (det[dk][cat] = det[dk][cat] || {pn:0, sp:0}); E[own] += amt; };
   S.tx.filter(x => x.year === y || Number(String(x.date).slice(0, 4)) === y).forEach(x => add(x.type, lhKeyOf(x.type, x.cat), x.type === 'income' ? lhOwnerOf(x.bank) : 'pn', x.cat, x.amt));
   const sameY = d => String(d || '').slice(0, 4) === String(y);
-  (S.inv.buys || []).filter(b => sameY(b.date)).forEach(b => add('expense', 'h1', 'pn', String(b.label || b.kind), Number(b.cost) || 0));
+  (S.inv.buys || []).filter(b => sameY(b.date) && !b.nocut).forEach(b => add('expense', 'h1', 'pn', String(b.label || b.kind), Number(b.cost) || 0));
   (S.inv.sales || []).filter(b => sameY(b.date)).forEach(b => add('income', 'u4', 'pn', String(b.label || ''), Number(b.proceeds) || 0));
   const dstr = new Date().toLocaleDateString(loc(), {day:'numeric', month:'long', year:'numeric'}), who = S.user ? (S.user.name || nameOf(S.user.email)) : '';
   const tot = o => (o ? o.pn + o.sp : 0);
